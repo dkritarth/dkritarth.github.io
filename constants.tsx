@@ -95,17 +95,17 @@ export const CONTACT_INFO = {
   instagram: 'https://www.instagram.com/kritarth_dandapat/',
   twitter: 'https://x.com/Kritarth25',
   website: 'https://dkritarth.com',
-  bio: 'Computer science PhD student studying the adversarial robustness of deep learning weather-forecasting ensembles in the MSU CSE Data Mining Laboratory under Dr. Pang-Ning Tan.',
+  bio: 'I am a Computer Science PhD student in the Data Mining Laboratory at Michigan State University, advised by Dr. Pang-Ning Tan. I study how small, physically plausible changes to initial conditions reshape probabilistic ML weather forecasts.',
   /** Mirrors cv.tex Professional Summary (paragraphs) */
   professionalSummary: [
-    'I am a Computer Science PhD student and Graduate Research Assistant at Michigan State University in the Data Mining Laboratory, advised by Dr. Pang-Ning Tan. My research is on the adversarial robustness of deep learning weather-forecasting models, in particular ensemble systems: how their members are generated from structured noise, and how sensitive operational models such as ECMWF’s AIFS are to adversarial perturbations.',
-    'I am early in the PhD. Right now I am studying how ensemble forecasts inject and shape noise, and running projected gradient descent (PGD) attacks against AIFS. The longer-term goal is to develop attack methods of my own, grounded in how these models respond to their inputs and parameters.',
-    'More broadly, I care about reliable machine learning for structured, real-world data: evaluation that exposes failures hidden by aggregate metrics, and research tools that other people can reproduce.',
-    'Before MSU, I completed a B.S. in Computer Science (minor in Statistics) at the University at Buffalo. There I worked on digital health with the Embedded Sensing and Computing Group (OralScan, OrthoScan, mRehab) and on computational materials science in the Peng Research Lab (symmetry-aware GNNs, equivariant interatomic potentials). That work is documented under Previous research. It earned a PEARL undergraduate research award ($2,500) and second place at the UB Health Futures Challenge ($1,000).',
+    'I am a Computer Science PhD student and Graduate Research Assistant in the Data Mining Laboratory at Michigan State University, advised by Dr. Pang-Ning Tan. As part of the NSF GeoArmor project, I study the adversarial robustness of machine learning weather models.',
+    'Modern ML weather models such as ECMWF’s AIFS ENS and Google DeepMind’s GenCast and WeatherNext 2 produce ensemble forecasts instead of a single trajectory. I study how small, physically plausible changes to the initial atmosphere reshape the whole ensemble, looking past the mean to the spread, asymmetry, and tails that decisions about heat waves, wind power, and other extremes depend on.',
+    'To study this, I build differentiable attack pipelines in PyTorch and JAX that backpropagate through multi-day autoregressive rollouts to the initial conditions, and I design attacks that target the shape of the forecast distribution. I run these experiments on GPU clusters at MSU, NCSA Delta, and TACC Vista under an NSF ACCESS allocation on which I am the PI.',
+    'Before MSU, I completed a B.S. in Computer Science (minor in Statistics) at the University at Buffalo in three years. With the Embedded Sensing and Computing Group, I built mobile health systems (mRehab, OralScan, OrthoScan), which led to two workshop papers at HumanSys 2026 (co-located with ACM MobiCom) and a MobiCom 2026 demo. With the Peng Research Lab, I worked on machine learning for materials, mainly symmetry-aware GNNs and equivariant interatomic potentials.',
   ],
   /** Short intro for the home page */
   landingLead:
-    'Computer Science PhD student and Graduate Research Assistant at Michigan State University. I study the adversarial robustness of deep learning weather-forecasting models: how ensemble forecasts are built from structured noise, and how sensitive models like ECMWF’s AIFS are to adversarial attacks. Before MSU, I worked on mobile health and computational materials at the University at Buffalo.',
+    'I am a Computer Science PhD student at Michigan State University, studying the adversarial robustness of machine learning weather models. I test how small, physically plausible changes to the initial atmosphere reshape ensemble forecasts, including their spread and tails, in models such as AIFS ENS, GenCast, and WeatherNext 2. Before MSU, I worked on mobile health and machine learning for materials at the University at Buffalo.',
   sopSnippet:
     'My academic journey has been driven by a fascination with the power of artificial intelligence (AI) to solve tangible, human-centric problems. I am driven to move beyond applying known techniques to creating original, high-impact research.',
   /** Open research software initiative — featured on Projects, mentioned on About */
@@ -126,9 +126,9 @@ export const CONTACT_INFO = {
 
 /** Current PhD threads on the home page: titles and status only, no results or method details. */
 export const RESEARCH_THREADS: ResearchThread[] = [
-  { title: 'Noise and perturbation structure in ensemble weather forecasts', status: 'Ongoing' },
-  { title: 'Adversarial attacks on AIFS', status: 'In progress' },
-  { title: 'Sensitivity-driven attack methodology', status: 'Planned' },
+  { title: 'Attacks that reshape the ensemble forecast distribution', status: 'In progress' },
+  { title: 'Comparing adversarial robustness across AIFS ENS, GenCast, and WeatherNext 2', status: 'Ongoing' },
+  { title: 'Learned perturbation networks to speed up gradient attacks', status: 'Early stage' },
 ];
 
 export const EDUCATION: Education[] = [
@@ -139,7 +139,8 @@ export const EDUCATION: Education[] = [
     period: 'August 2026 – May 2030 (expected)',
     details: [
       'Department of Computer Science and Engineering; Data Mining Laboratory (Advisor: Dr. Pang-Ning Tan)',
-      'Research focus: adversarial robustness of deep learning weather-forecasting and ensemble models; spatiotemporal machine learning',
+      'Graduate Research Assistant on the NSF GeoArmor project (Enhancing Adversarial Robustness of Geospatio-Temporal Models)',
+      'Research focus: adversarial robustness of probabilistic ML weather models; spatiotemporal machine learning',
     ],
   },
   {
@@ -164,19 +165,21 @@ export const RESEARCH_PLACEMENTS: ResearchPlacement[] = [
     subprojects: [
       {
         id: 'gst-adversarial-robustness',
-        name: 'Adversarial robustness of ensemble weather-forecasting models',
+        name: 'Adversarial robustness of probabilistic ML weather models',
         period: 'August 2026 – Present',
         context: 'NSF-funded research · Advisor: Dr. Pang-Ning Tan',
         narrative: [
-          'Studying how ensemble weather-forecasting systems generate their members, including the noise and perturbation patterns that produce ensemble spread.',
-          'Running projected gradient descent (PGD) attacks against ECMWF’s AIFS to probe how sensitive an operational deep learning forecast model is to its inputs and parameters.',
-          'Longer term, developing adversarial attack methodology informed by that sensitivity.',
+          'Modern ML weather models produce ensembles rather than a single deterministic forecast. I study how small, physically plausible changes to the initial atmosphere reshape the whole ensemble: not only its mean, but also its spread, asymmetry, and tails.',
+          'This work compares three model families: graph transformers (ECMWF AIFS ENS v1 and v2), diffusion models (GenCast), and functional generative networks (WeatherNext 2).',
         ],
         technicalHighlights: [
-          'Research interests: Spatiotemporal Machine Learning · Deep Learning Weather Forecasting · Ensemble Forecasting · AI Robustness · Uncertainty-Aware Prediction · Scientific Machine Learning',
-          'PI on NSF ACCESS allocation CIS262206 (2026), "Investigating Adversarial Vulnerabilities in AI-Based Ensemble Weather Forecasting Models": compute on NCSA Delta for adversarial experiments on AIFS and GenCast.',
+          'Built differentiable attack pipelines in PyTorch and JAX that backpropagate a regional forecast objective across multi-day autoregressive rollouts to the initial conditions, using pathwise gradients through each model’s stochastic noise.',
+          'Design attacks that reshape the forecast distribution (spread, skewness, kurtosis, and upper quantiles) or shift it toward a target distribution with a divergence loss, under physically bounded perturbation budgets.',
+          'Evaluate attacks against published baselines on held-out ensemble members across regions and seasons, using proper scoring rules (CRPS, fair CRPS), ensemble moments, and density estimates.',
+          'Develop a learned perturbation network on the forecast model’s native mesh to speed up and refine iterative gradient attacks.',
+          'Serve as PI on NSF ACCESS allocation CIS262206 (2026), "Investigating Adversarial Vulnerabilities in AI-Based Ensemble Weather Forecasting Models", running experiments on H200 and GH200 GPUs at MSU ICER, NCSA Delta, and TACC Vista.',
         ],
-        technologies: ['AIFS (ECMWF)', 'PGD attacks', 'Ensemble forecasting', 'Adversarial robustness', 'Spatiotemporal ML'],
+        technologies: ['AIFS ENS', 'GenCast', 'WeatherNext 2', 'PyTorch', 'JAX', 'Adversarial attacks', 'Ensemble forecasting', 'Slurm / HPC'],
         links: [
           { label: 'GeoArmor NSF project', href: 'https://www.cse.msu.edu/~ptan/project/geoarmor/' },
           { label: 'Data Mining Laboratory', href: 'https://www.cse.msu.edu/~ptan/' },
@@ -203,7 +206,7 @@ export const RESEARCH_PLACEMENTS: ResearchPlacement[] = [
         technicalHighlights: [
           'Architected a full-stack mobile health platform (React Native, React web) integrating end-to-end YOLOv8 vision pipelines for guided intraoral image acquisition, multi-class dental disease screening, and automated tooth numbering across temporal scan sessions.',
           'Formulated a spatio-temporal scan-guidance system that aggregates sequential intraoral frames to produce consistent disease-detection signals robust to user-induced motion variability.',
-          'Co-authored formative usability and acceptability study submitted to Smart Health (under review); delivered oral presentations to clinical stakeholders at CTSI and SURC (January 2025).',
+          'Co-authored a community engagement study of OralScan with older adults (manuscript in revision for JMIR); delivered oral presentations to clinical stakeholders at CTSI and SURC (January 2025).',
           'Awarded second place ($1,000), University at Buffalo Health Futures Challenge (Spring 2026).',
         ],
         links: [
@@ -279,7 +282,7 @@ export const RESEARCH_PLACEMENTS: ResearchPlacement[] = [
         technicalHighlights: [
           'Benchmarked symmetry-aware GNN architectures (including ALIGNN) on ordering-dependent energetics in crystalline perovskites; contributed benchmarking results and revised analysis to arXiv:2409.13851 and the open-source PerovskiteOrderingGCNNs repository.',
           'Migrated experiment tracking infrastructure from SigOpt to Weights & Biases; automated training loops, hyperparameter sweeps, and multi-architecture evaluation pipelines, reducing manual overhead and improving reproducibility.',
-          'Co-authored commentary on agentic AI for multimetallic catalyst discovery, published on ChemRxiv (2025).',
+          'Co-authored a perspective on robotics and agentic AI for multimetallic catalyst discovery, published in AI Agent (2025).',
         ],
         links: [
           {
@@ -354,13 +357,13 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Separating Safety from Preference in Clinical LLM Evaluation',
     authors:
       'Dandapat, K., Master, T. A., Das, A., Bo, W., Lei, M., Liu, E., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., and Xu, W.',
-    venue: 'MobiCom 2026',
+    venue: 'HumanSys 2026 (workshop at ACM MobiCom)',
     year: '2026',
     status: 'Published',
     abstract:
       'Conversational AI increasingly answers patients’ rehabilitation questions, but a fluent, well-liked answer can still be clinically unsafe, and preference-only evaluation hides this by collapsing many judgments into one winner. We ran a human-centered evaluation of the mRehab Advisory Agent with two cohorts in distinct roles: six domain experts rate clinical safety and correctness, and three end users rate helpfulness, affect, and clarity, alongside blinded best-to-worst rankings exported as provenance-rich records. In a 200-question pilot (435 ranked triples), users ranked the agent first most often (53.3%; p < 0.001), yet it led on affect and clarity, not helpfulness, and drew the lowest expert safety rate (88.8% vs. 93.7% for two GPT-4.1 mini comparators). That gap traced to a single expert with near-zero agreement, so it points to rater calibration rather than an unsafe agent, and catching it depended on recording safety separately from preference.',
     citation:
-      'Dandapat, K., Master, T. A., Das, A., Bo, W., Lei, M., Liu, E., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., & Xu, W. (2026). Separating safety from preference in clinical LLM evaluation. In Proceedings of MobiCom 2026.',
+      'Dandapat, K., Master, T. A., Das, A., Bo, W., Lei, M., Liu, E., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., & Xu, W. (2026). Separating safety from preference in clinical LLM evaluation. In Proceedings of the 4th International Workshop on Human-Centered Sensing, Modeling, and Intelligent Systems (HumanSys 2026), co-located with ACM MobiCom 2026.',
     link: 'https://doi.org/10.1145/3842436.3843811',
     poster: {
       pdf: '/data/publications/posters/safety-preference-clinical-llm-poster.pdf',
@@ -372,14 +375,14 @@ export const PUBLICATIONS: Publication[] = [
       'From Community Feedback to Measurement Redesign: Iterating mRehab for Accessible Home-Based Stroke Rehabilitation',
     authors:
       'Liu, E.*, Dandapat, K.*, Master, T. A., Das, A., Gherardi, A., Bo, W., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., Ji, W., and Xu, W.',
-    venue: 'MobiCom 2026',
+    venue: 'HumanSys 2026 (workshop at ACM MobiCom)',
     year: '2026',
     status: 'Published',
     equalContribution: ['Liu, E.', 'Dandapat, K.'],
     abstract:
       'Home-based stroke rehabilitation often suffers from low adherence due to usability barriers and a lack of engaging, trustworthy tools. mRehab addresses these challenges by pairing a smartphone application with 3D-printed functional objects, enabling post-stroke survivors to practice task-oriented, upper-limb activities in their daily environments. To ensure the system meets real-world needs, we conducted a Community Engagement Studio with 22 expert consultants, gathering critical feedback on system accessibility, stroke-specific interaction, clinical integration, and overall trust. These stakeholder insights drove a substantial redesign of mRehab’s interaction design and sensing pipeline: a transition from legacy fixed moving-average smoothing to a per-axis Kalman filtering approach with baseline-subtracted stillness detection, an RMS-jerk smoothness metric, and revised physical prop designs and audio instructions. Preliminary trace-level evaluations across four functional activities show the new Kalman pipeline effectively eliminates system lag (0 to 17 ms) compared to the previous 25-sample moving average (204 to 221 ms).',
     citation:
-      'Liu, E.*, Dandapat, K.*, Master, T. A., Das, A., Gherardi, A., Bo, W., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., Ji, W., & Xu, W. (2026). From community feedback to measurement redesign: Iterating mRehab for accessible home-based stroke rehabilitation. In Proceedings of MobiCom 2026. (*Co-first authors)',
+      'Liu, E.*, Dandapat, K.*, Master, T. A., Das, A., Gherardi, A., Bo, W., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., Ji, W., & Xu, W. (2026). From community feedback to measurement redesign: Iterating mRehab for accessible home-based stroke rehabilitation. In Proceedings of the 4th International Workshop on Human-Centered Sensing, Modeling, and Intelligent Systems (HumanSys 2026), co-located with ACM MobiCom 2026. (*Co-first authors)',
     link: 'https://doi.org/10.1145/3842436.3843796',
     poster: {
       pdf: '/data/publications/posters/mrehab-community-feedback-poster.pdf',
@@ -415,9 +418,10 @@ export const PUBLICATIONS: Publication[] = [
     title:
       'Demo: mRehab: A Clinically Grounded Smartphone System for Home Rehabilitation',
     authors: 'Dandapat, K., Das, A., Master, T. A., Patel, H., Gherardi, A., Szigeti, M., Reddipogu, P., Bo, W., Lei, M., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., and Xu, W.',
-    venue: 'MobiCom 2026 (Demo Track)',
+    venue: 'ACM MobiCom 2026 (Demo)',
     year: '2026',
     status: 'Published',
+    award: 'Runner-up Award, ACM MobiCom 2026 Student Research Competition',
     link: 'https://doi.org/10.1145/3795866.3848473',
     poster: {
       pdf: '/data/publications/posters/mrehab-demo-poster.pdf',
@@ -427,9 +431,10 @@ export const PUBLICATIONS: Publication[] = [
   {
     title: 'Accelerating Multimetallic Catalyst Discovery with Robotics and Agentic AI',
     authors: 'Peng, J., Liu, C., Luo, Y., and Dandapat, K.',
-    venue: 'ChemRxiv, ver. 1. DOI: 10.26434/chemrxiv-2025-13n3f',
+    venue: 'AI Agent, 1(1). DOI: 10.20517/aiagent.2025.07',
     year: '2025',
-    link: 'https://doi.org/10.26434/chemrxiv-2025-13n3f',
+    link: 'https://doi.org/10.20517/aiagent.2025.07',
+    status: 'Published',
   },
   {
     title: 'Learning Ordering in Crystalline Materials with Symmetry-Aware Graph Neural Networks',
@@ -437,7 +442,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'arXiv Preprint, arXiv:2409.13851',
     year: '2024',
     link: 'https://arxiv.org/abs/2409.13851',
-    status: 'Contributed benchmarking and revisions',
+    status: 'Preprint · contributed benchmarking for future versions',
   },
 ];
 

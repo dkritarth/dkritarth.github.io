@@ -103,6 +103,11 @@ const PubCard: React.FC<{ pub: Publication }> = ({ pub }) => {
                   {pub.status}
                 </span>
               )}
+              {pub.award && (
+                <span className="inline-flex items-center rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[14px] font-medium text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-400/10 dark:text-emerald-300">
+                  {pub.award}
+                </span>
+              )}
             </div>
           </div>
 

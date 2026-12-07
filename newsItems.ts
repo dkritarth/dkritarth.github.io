@@ -61,10 +61,22 @@ export const NEWS_ITEMS: NewsItem[] = [
     ],
   },
   {
+    id: 'mobicom-src-runner-up-2026',
+    year: 2026,
+    month: 10,
+    headline: 'mRehab demo paper wins Runner-up Award at the ACM MobiCom 2026 Student Research Competition',
+    summary:
+      '"Demo: mRehab: A Clinically Grounded Smartphone System for Home Rehabilitation" received the Runner-up Award in the MobiCom 2026 Student Research Competition.',
+    links: [
+      { label: 'Demo paper (DOI)', href: 'https://doi.org/10.1145/3795866.3848473', kind: 'paper' },
+      { label: 'Publications', href: '/publications/', kind: 'website' },
+    ],
+  },
+  {
     id: 'humansys-2026-submissions',
     year: 2026,
     month: 10,
-    headline: 'Two papers and a demo accepted at MobiCom 2026 (HumanSys)',
+    headline: 'Two HumanSys workshop papers and a demo accepted at ACM MobiCom 2026',
     summary:
       '"Separating Safety from Preference in Clinical LLM Evaluation" and "From Community Feedback to Measurement Redesign: Iterating mRehab for Accessible Home-Based Stroke Rehabilitation" (co-first author with Emily Liu) are now published, with DOIs.',
     images: [
@@ -377,11 +389,16 @@ export const NEWS_ITEMS: NewsItem[] = [
   {
     id: 'chemrxiv-2025',
     year: 2025,
-    month: 9,
-    headline: 'Co-authored ChemRxiv paper on agentic AI for multimetallic catalyst discovery',
+    month: 11,
+    headline: 'Co-authored paper on robotics and agentic AI for multimetallic catalyst discovery, published in AI Agent',
     links: [
       {
-        label: 'ChemRxiv preprint',
+        label: 'AI Agent article',
+        href: 'https://www.oaepublish.com/articles/aiagent.2025.07',
+        kind: 'paper',
+      },
+      {
+        label: 'Earlier ChemRxiv preprint',
         href: 'https://doi.org/10.26434/chemrxiv-2025-13n3f',
         kind: 'paper',
       },
@@ -420,8 +437,8 @@ export const NEWS_ITEMS: NewsItem[] = [
         kind: 'linkedin',
       },
       {
-        label: 'Cybersecurity C2C',
-        href: 'https://www.northeastern.edu/cybersecurity-c2c/',
+        label: 'C2C CTF 2025 results',
+        href: 'https://c2c-ctf-2025.org/results',
         kind: 'website',
       },
     ],

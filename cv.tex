@@ -1,98 +1,89 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=0.5in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+% Kritarth Dandapat, academic CV.
+% Build: tectonic cv.tex   (then copy cv.pdf to "public/data/CV - Kritarth Dandapat.pdf")
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.5in,bottom=0.55in,left=0.65in,right=0.65in]{geometry}
+\usepackage{libertinus}
+\usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
 \usepackage{hyperref}
-\usepackage{mdframed}
 
-\ifdefined\pdfgentounicode
-  \pdfgentounicode=1
-\fi
-
-\definecolor{dark}{RGB}{51, 51, 51}
-\definecolor{rulecolor}{RGB}{180, 180, 180}
-\definecolor{subbg}{RGB}{245, 245, 245}
-
-% ── Section headings ────────────────────────────────────────────────────────
-\titleformat{\section}
-    {\large\bfseries\color{dark}}
-    {}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{14pt}{7pt}
-
-\definecolor{linkblue}{RGB}{0, 80, 180}
+% ── Colors ──────────────────────────────────────────────────────────────────
+\definecolor{accent}{RGB}{24, 69, 59}      % deep green (MSU-adjacent, prints well)
+\definecolor{ink}{RGB}{33, 33, 33}
+\definecolor{muted}{RGB}{105, 105, 105}
+\definecolor{rule}{RGB}{200, 200, 200}
+\definecolor{linkblue}{RGB}{0, 84, 166}     % every clickable link is this blue
+\color{ink}
 
 \hypersetup{
-    colorlinks=true,
-    linkcolor=linkblue,
-    urlcolor=linkblue,
-    pdfauthor={Kritarth Dandapat},
-    pdftitle={Kritarth Dandapat CV}
+  pdfauthor={Kritarth Dandapat},
+  pdftitle={Kritarth Dandapat, Curriculum Vitae},
+  pdfsubject={Curriculum Vitae},
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  citecolor=linkblue,
 }
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-% ── List style ──────────────────────────────────────────────────────────────
-\newlist{cvlist}{itemize}{2}
-\setlist[cvlist,1]{label=\textbullet, nosep, leftmargin=1.4em,
-    itemsep=3pt, topsep=3pt, parsep=0pt, partopsep=0pt}
-\setlist[cvlist,2]{label=\textbullet, nosep, leftmargin=1.4em,
-    itemsep=3pt, topsep=3pt, parsep=0pt, partopsep=0pt}
+% ── Footer: name and page count ────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Kritarth Dandapat, Curriculum Vitae}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\ of \pageref*{LastPage}}
 
-% ── Thin divider between entries inside a section ───────────────────────────
-\newcommand{\entrydivider}{%
-  \vspace{4pt}%
-  {\color{rulecolor}\hrule height 0.3pt}%
-  \vspace{4pt}%
-}
+% ── Section headings ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\scshape\color{accent}}
+  {}{0em}{}[{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
-% ── Role / org header ───────────────────────────────────────────────────────
-\newcommand{\roleentry}[4]{%
-  \vspace{0.5em}%
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll}
-    \textbf{#1} & #2 \\
-    \textit{#3} & \textit{#4} \\
-  \end{tabular*}%
-  \vspace{0.15em}%
-}
+% Keep a heading with at least a few lines of its section.
+\newcommand{\cvsection}[1]{\needspace{5\baselineskip}\section*{#1}}
 
-% ── Subproject header (lightly shaded pill) ──────────────────────────────────
-\newcommand{\subrole}[2]{%
-  \vspace{0.45em}%
-  \noindent\colorbox{subbg}{%
-    \begin{minipage}{\dimexpr\textwidth-2\fboxsep}%
-      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} ll}
-        \textbf{#1} & \textit{\small #2}%
-      \end{tabular*}%
-    \end{minipage}%
-  }%
-  \vspace{0.15em}%
-}
+% ── Lists ──────────────────────────────────────────────────────────────────
+\setlist[itemize]{label={\color{accent}\small\textbullet}, leftmargin=1.1em,
+  itemsep=1pt, topsep=1.5pt, parsep=0pt, partopsep=0pt}
+\newlist{publist}{enumerate}{1}
+\setlist[publist]{label={\color{muted}[\arabic*]}, leftmargin=2.1em,
+  itemsep=3pt, topsep=2pt, parsep=0pt}
 
-% ── Project header ───────────────────────────────────────────────────────────
-\newcommand{\projectentry}[2]{%
-  \vspace{0.55em}%
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} ll}
-    \textbf{#1} & \textit{#2} \\
-  \end{tabular*}%
-  \vspace{0.1em}%
+% ── Entry macros ───────────────────────────────────────────────────────────
+% \entry{Title}{Dates}{Organization}{Location}
+\newcommand{\entry}[4]{%
+  \par\addvspace{5pt}%
+  \noindent\begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & {\color{muted}#2} \\
+    \textit{#3} & {\color{muted}\textit{#4}}
+  \end{tabularx}\par\vspace{1pt}%
 }
-
-% ── Scope sentence ───────────────────────────────────────────────────────────
-\newcommand{\scopesentence}[1]{%
-  \vspace{0.15em}%
-  {\itshape #1}\par
-  \vspace{0.1em}%
+% \subentry{Project}{Dates}
+\newcommand{\subentry}[2]{%
+  \par\addvspace{3pt}%
+  \noindent\begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textcolor{accent}{\textbf{#1}} & {\small\color{muted}#2}
+  \end{tabularx}\par%
 }
-
-% ── Tech stack tag line ──────────────────────────────────────────────────────
-\newcommand{\techstack}[1]{%
-  \vspace{2pt}%
-  \noindent{\small\textcolor{dark!70}{\textbf{Stack:} #1}}\par
+% \scope{one-line context}
+\newcommand{\scope}[1]{{\small\color{muted}#1}\par\vspace{1pt}}
+% \dated{Text}{Date} for one-line rows
+\newcommand{\dated}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}X r@{}}#1 & {\color{muted}#2}\end{tabularx}\par\vspace{1.5pt}%
 }
+\newcommand{\me}{\textbf{K.~Dandapat}}
+\newcommand{\venue}[1]{\textit{#1}}
+\newcommand{\linktag}[1]{{\small[#1]}}
+% \yrs{duration} shown under finished date ranges
+\newcommand{\yrs}[1]{\,\textbullet\,#1}
 
 \begin{document}
 
@@ -100,238 +91,214 @@
 %  HEADER
 % ════════════════════════════════════════════════════════════════════════════
 \begin{center}
-  {\LARGE\bfseries\color{dark} Kritarth Dandapat}\\[0.3em]
-  {\small PhD Student / Graduate Research Assistant, Michigan State University}\\[0.2em]
-  {\small \href{mailto:contact@dkritarth.com}{contact@dkritarth.com}
-   \textbar\ +1 (716) 612-0016
-   \textbar\ East Lansing, MI}\\[0.2em]
+  {\fontsize{24}{28}\selectfont\color{accent}\scshape Kritarth Dandapat}\\[4pt]
+  {\color{ink}PhD Student in Computer Science and Engineering, Michigan State University}\\[3pt]
   {\small
-   \href{https://dkritarth.com}{dkritarth.com} \textbar\
-   \href{https://github.com/dkritarth}{github.com/dkritarth} \textbar\
-   \href{https://www.linkedin.com/in/kritarth-dandapat}{linkedin.com/in/kritarth-dandapat}}
+    \href{mailto:dandapat@msu.edu}{dandapat@msu.edu} \;\textbullet\;
+    \href{mailto:contact@dkritarth.com}{contact@dkritarth.com} \;\textbullet\;
+    \href{https://dkritarth.com}{dkritarth.com} \;\textbullet\;
+    East Lansing, MI}\\[2pt]
+  {\small
+    \href{https://scholar.google.com/citations?user=OVk4eGgAAAAJ}{Google Scholar} \;\textbullet\;
+    \href{https://github.com/dkritarth}{github.com/dkritarth} \;\textbullet\;
+    \href{https://www.linkedin.com/in/kritarth-dandapat}{linkedin.com/in/kritarth-dandapat} \;\textbullet\;
+    \href{https://orcid.org/0009-0008-3992-6333}{ORCID 0009-0008-3992-6333}}
 \end{center}
-\vspace{0.3em}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  PROFESSIONAL SUMMARY
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Professional Summary}
-Computer Science PhD student and Graduate Research Assistant at Michigan State University, studying spatiotemporal machine learning, deep learning based weather forecasting, and adversarial robustness. My current research examines learned weather ensembles, their sensitivity to constrained input perturbations, and the evaluation of deterministic, probabilistic, and hybrid forecasting systems. I previously conducted research in digital health and computational materials science while completing an accelerated three-year bachelor's degree in Computer Science at the University at Buffalo with a 3.8 GPA.
+\cvsection{Research Interests}
+I study the reliability of machine learning models that forecast physical systems. My PhD work asks
+how small, physically plausible changes to a model's input reshape a \emph{probabilistic} forecast:
+not just the ensemble mean, but the spread, asymmetry, and tails that decisions about extreme weather
+and energy depend on.
+
+\vspace{3pt}
+{\small\textbf{Keywords:} adversarial robustness \textbullet\ probabilistic and ensemble ML weather
+forecasting \textbullet\ spatiotemporal deep learning \textbullet\ uncertainty quantification \textbullet\
+graph and equivariant neural networks \textbullet\ scientific machine learning}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  EDUCATION
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Education}
+\cvsection{Education}
 
-\roleentry{PhD in Computer Science}{August 2026 -- May 2030 (expected)}{Michigan State University}{East Lansing, MI}
-\begin{cvlist}
-  \item Department of Computer Science and Engineering, Data Mining Laboratory. Advisor: \href{https://www.cse.msu.edu/~ptan/}{Dr.\ Pang-Ning Tan}
-  \item Graduate Research Assistant, funded under an NSF award supporting \textit{Enhancing Adversarial Robustness of Geospatio-Temporal Models}
-  \item Research focus: spatiotemporal machine learning, deep learning based weather forecasting (DLWF), and adversarial robustness
-\end{cvlist}
+\entry{Ph.D., Computer Science}{Aug 2026 -- present}{Michigan State University}{East Lansing, MI}
+\begin{itemize}
+  \item Data Mining Laboratory, Department of Computer Science and Engineering.
+        Advisor: \href{https://www.cse.msu.edu/~ptan/}{Dr.\ Pang-Ning Tan}.
+  \item Graduate Research Assistant on the NSF project \href{https://www.cse.msu.edu/~ptan/project/geoarmor/}{GeoArmor} (adversarial robustness of geospatiotemporal models).
+\end{itemize}
 
-\entrydivider
-
-\roleentry{Bachelor of Science in Computer Science, Minor in Statistics}{August 2023 -- June 2026}{University at Buffalo, SUNY}{Buffalo, NY}
-\begin{cvlist}
-  \item Specialization in artificial intelligence. Coursework in reinforcement learning, computer vision, machine learning, quantum computing, and distributed systems
-  \item GPA 3.8. Dean's List every semester. Completed the degree in three years on an accelerated course load (21 to 22 credits per semester)
-  \item Presidential Scholarship, \$15,000 per year. PEARL Award, \$2,500 competitive undergraduate research grant, Experiential Learning Network
-\end{cvlist}
+\entry{B.S., Computer Science; Minor in Statistics}{Aug 2023 -- Jun 2026}{University at Buffalo, SUNY}{Buffalo, NY}
+\begin{itemize}
+  \item GPA 3.8/4.0, completed in three years. Concentration in artificial intelligence; coursework in machine learning,
+        reinforcement learning, computer vision, distributed systems, and quantum computing.
+\end{itemize}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  RESEARCH EXPERIENCE
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Research Experience}
+\cvsection{Publications}
+{\small\color{muted}$^{*}$Equal contribution.}
 
-\roleentry{Graduate Research Assistant}{August 2026 -- Present}{Data Mining Laboratory, Michigan State University}{East Lansing, MI}
-\scopesentence{Adversarial robustness of geospatio-temporal deep learning models. Advisor: \href{https://www.cse.msu.edu/~ptan/}{Dr.\ Pang-Ning Tan}.}
-\begin{cvlist}
-  \item Conducting NSF-funded research on the adversarial robustness of learned weather-forecasting ensembles, with emphasis on small, physically constrained perturbations to atmospheric initial conditions. Project: \href{https://www.cse.msu.edu/~ptan/project/geoarmor/}{GeoArmor}.
-  \item Comparing deterministic, probabilistic, and hybrid forecasting systems, including \textbf{GraphCast}, \textbf{GenCast}, and \textbf{NeuralGCM}, across model structure, ensemble construction, forecast horizons, and uncertainty mechanisms.
-  \item Designing a reproducible \textbf{JAX} evaluation framework using deterministic and probabilistic verification, including RMSE, CRPS, spread--skill behavior, rank diagnostics, and physically meaningful validity checks.
-\end{cvlist}
+\vspace{2pt}
+\textbf{Peer-reviewed papers and demos}
+\begin{publist}
+  \item E.~Liu$^{*}$, \me$^{*}$, T.~A.~Master, A.~Das, A.~Gherardi, W.~Bo, L.~Cavuoto, S.~Bhattacharjya, H.~Subryan, W.~Ji, W.~Xu.
+        From Community Feedback to Measurement Redesign: Iterating mRehab for Accessible Home-Based Stroke Rehabilitation.
+        \venue{HumanSys 2026, workshop at ACM MobiCom}. \href{https://doi.org/10.1145/3842436.3843796}{\linktag{DOI}}
+  \item \me, T.~A.~Master, A.~Das, W.~Bo, M.~Lei, E.~Liu, L.~Cavuoto, S.~Bhattacharjya, H.~Subryan, W.~Xu.
+        Separating Safety from Preference in Clinical LLM Evaluation.
+        \venue{HumanSys 2026, workshop at ACM MobiCom}. \href{https://doi.org/10.1145/3842436.3843811}{\linktag{DOI}}
+  \item \me, A.~Das, T.~A.~Master, H.~Patel, A.~Gherardi, M.~Szigeti, P.~Reddipogu, W.~Bo, M.~Lei, L.~A.~Cavuoto, S.~Bhattacharjya, H.~Subryan, W.~Xu.
+        Demo: mRehab, a Clinically Grounded Smartphone System for Home Rehabilitation.
+        \venue{ACM MobiCom 2026 (Demo)}. \href{https://doi.org/10.1145/3795866.3848473}{\linktag{DOI}}\\
+        {\color{accent}\textbf{Runner-up Award, ACM MobiCom 2026 Student Research Competition.}}
+  \item J.~Peng, C.~Liu, Y.~Luo, \me.
+        Accelerating Multimetallic Catalyst Discovery with Robotics and Agentic AI.
+        \venue{AI Agent}, 1(1), 2025. \href{https://doi.org/10.20517/aiagent.2025.07}{\linktag{DOI}}
+\end{publist}
 
-\entrydivider
+\vspace{3pt}
+\textbf{Preprints}
+\begin{publist}[resume]
+  \item J.~Peng et al.
+        Learning Ordering in Crystalline Materials with Symmetry-Aware Graph Neural Networks.
+        \venue{arXiv:2409.13851}, 2024. \href{https://arxiv.org/abs/2409.13851}{\linktag{arXiv}}\\
+        {\small\color{muted}Contributed benchmarking for future versions of the paper.}
+\end{publist}
 
-\roleentry{Research Assistant}{June 2024 -- August 2026}{Embedded Sensing and Computing (ESC) Group, University at Buffalo}{Buffalo, NY}
-\scopesentence{Mobile sensing for healthcare and rehabilitation. Advisor: \href{https://cse.buffalo.edu/~wenyaoxu/index.html}{Prof.\ Wenyao Xu}.}
-
-\subrole{OralScan: AI-Assisted Geriatric Oral Screening}{June 2024 -- February 2025}
-\begin{cvlist}
-  \item Built a full-stack mobile health platform in React Native and React, integrating a \textbf{YOLOv8} vision pipeline for guided intraoral image capture, multi-class dental disease screening, and automated tooth numbering across repeated scan sessions.
-  \item Designed a spatiotemporal scan-guidance method that aggregates sequential intraoral frames to produce consistent disease detection signals despite user-induced motion.
-  \item Co-authored a formative usability and acceptability study, submitted to \textit{Smart Health} and currently under review. Presented findings to clinical stakeholders at CTSI and SURC 2024.
-  \item Placed second (\$1,000) at the University at Buffalo Health Futures Challenge, Spring 2026.
-\end{cvlist}
-
-\subrole{OrthoScan: Orthodontic Remote Monitoring}{February 2025 -- October 2025}
-\begin{cvlist}
-  \item Built mobile and backend systems for at-home orthodontic tracking, using \textbf{YOLO}-based hardware detection combined with depth-assisted spatial measurement to quantify structural change across longitudinal visits.
-  \item Reconstructed 3D dental structures from intraoral scans using pretrained \textbf{GNNs} for mesh processing, and computed tooth position changes in both 2D image space and 3D world coordinates.
-  \item Converted sequential intraoral imagery into calibrated geometric progress signals, enabling quantitative remote monitoring between office visits and reducing dependence on subjective clinician assessment.
-\end{cvlist}
-
-\subrole{mRehab: Telerehabilitation Platform (\href{https://mrehab.agency/}{mrehab.agency})}{November 2025 -- August 2026}
-\begin{cvlist}
-  \item Set up and configured \textbf{AWS} backend infrastructure for testing and staging environments, supporting AI agent capabilities within the live application.
-  \item Built a real-time sensor logging service that ingests and monitors wearable sensor streams during active therapy sessions.
-  \item Implemented \textbf{Kalman filters} for sensor fusion and activity detection, improving signal quality and exercise recognition under noisy real-world IMU data.
-  \item Contributed to session logging, multi-modal sensor ingest pipelines, and exercise scoring algorithms currently running in live outpatient therapy workflows.
-\end{cvlist}
-
-\entrydivider
-
-\roleentry{Undergraduate Researcher}{June 2025 -- July 2026}{Peng Research Lab, University at Buffalo}{Buffalo, NY}
-\scopesentence{Computational materials science and clean energy applications. Advisor: \href{https://ubwp.buffalo.edu/jiayu-peng-lab/}{Prof.\ Jiayu Peng}.}
-
-\subrole{Perovskite Ordering and Symmetry-Aware Graph Neural Networks}{June 2025 -- November 2025}
-\begin{cvlist}
-  \item Benchmarked symmetry-aware \textbf{GNN} architectures, including \textbf{ALIGNN}, on ordering-dependent energetics in crystalline perovskites. Contributed benchmarking results and revised analysis to arXiv:2409.13851 and the open-source \texttt{PerovskiteOrderingGCNNs} repository.
-  \item Migrated experiment tracking infrastructure from SigOpt to \textbf{Weights \& Biases}, and automated training loops, hyperparameter sweeps, and multi-architecture evaluation, reducing manual overhead and improving reproducibility.
-  \item Co-authored a commentary on agentic AI for multimetallic catalyst discovery, published on \textit{ChemRxiv} in 2025.
-\end{cvlist}
-
-\subrole{Equivariant MLIPs and Alchemical Extensions}{December 2025 -- July 2026}
-\begin{cvlist}
-  \item Extended a dual-topology alchemical graph construction, originally built for \textbf{MACE}, to two additional equivariant \textbf{MLIP} architectures, fairchem \textbf{eSEN} and Meta \textbf{UMA}, enabling differentiable composition interpolation over disordered structures without retraining.
-  \item Designed a lambda-weighted message-passing and expert-routing scheme for UMA's \textbf{Mixture-of-Linear-Experts} backbone, correcting double-counting in composition-dependent expert gating and adding an endpoint-collapse mechanism for exact pure-composition limits.
-  \item Found and fixed a reference-energy bug that caused non-physical energy discontinuities of roughly 15 eV near pure compositions. The bug was invisible to force-based relaxation but critical for free-energy calculations. Added regression tests to prevent recurrence.
-  \item Built an automated verification suite of more than 12 tests, checking energy, force, stress, and gradient agreement to about $10^{-7}$ eV, along with benchmark figures and formula-level documentation cross-validating \textbf{MACE}, \textbf{eSEN}, and \textbf{UMA}.
-\end{cvlist}
+\vspace{3pt}
+\textbf{Under review}
+\begin{publist}[resume]
+  \item M.~Lei, A.~Das, T.~A.~Master, \me, P.~Reddipogu, J.~Xian, V.~Rowe, L.~Craft, K.~Tabb, L.~Cavuoto, S.~Bhattacharjya, H.~J.~Jo, H.~Subryan, W.~Bo, W.~Xu.
+        Towards AI Agents for Intelligent Voice-Driven Interaction in a Home-Based Stroke Rehabilitation System.
+        \venue{Submitted to JMIR}.
+  \item P.~Soni, \me, A.~Gherardi, W.~Bo, A.~Das, R.~Li, W.~Xu.
+        AI-Powered Oral Health Screening for Older Adults: A Community Engagement Studio Study.
+        \venue{In revision for JMIR}.
+\end{publist}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  PUBLICATIONS AND PREPRINTS
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Publications and Preprints}
-\begin{cvlist}
-  \item Liu, E.*, \textbf{Dandapat, K.*}, Master, T. A., Das, A., Gherardi, A., Bo, W., Cavuoto, L., Bhattacharjya, S., Subryan, H., Ji, W., and Xu, W. (2026). From Community Feedback to Measurement Redesign: Iterating mRehab for Accessible Home-Based Stroke Rehabilitation. \textit{MobiCom 2026}. Co-first authors. \href{https://doi.org/10.1145/3842436.3843796}{DOI}.
+\cvsection{Research Experience}
 
-  \item \textbf{Dandapat, K.}, Master, T. A., Das, A., Bo, W., Lei, M., Liu, E., Cavuoto, L., Subryan, H., and Xu, W. (2026). Separating Safety from Preference in Clinical LLM Evaluation. \textit{MobiCom 2026}. \href{https://doi.org/10.1145/3842436.3843811}{DOI}.
+\entry{Graduate Research Assistant}{Aug 2026 -- present}{Data Mining Laboratory, Michigan State University}{East Lansing, MI}
+\scope{Adversarial robustness of probabilistic ML weather models. NSF GeoArmor project. Advisor: Dr.\ Pang-Ning Tan.}
+\begin{itemize}
+  \item Study three families of ensemble weather models side by side: graph transformers
+        (\textbf{ECMWF AIFS ENS} v1 and v2), diffusion models (\textbf{GenCast}), and functional generative
+        networks (\textbf{WeatherNext~2}).
+  \item Built differentiable attack pipelines in \textbf{PyTorch} and \textbf{JAX} that backpropagate a regional
+        forecast objective across multi-day autoregressive rollouts to the initial atmospheric state, using
+        pathwise gradients through each model's stochastic noise.
+  \item Design attacks that reshape the forecast distribution (spread, skewness, kurtosis, and upper
+        quantiles) or shift it toward a target distribution with a divergence loss, under physically
+        bounded perturbation budgets.
+  \item Evaluate attacks against published baselines on held-out ensemble members across regions and
+        seasons, using proper scoring rules (CRPS, fair CRPS), ensemble moments, and density estimates.
+  \item Develop a learned perturbation network on the forecast model's native mesh to amortize and
+        refine iterative gradient attacks.
+  \item Run GPU experiments across H200 and GH200 clusters (MSU ICER, NCSA Delta, TACC Vista) as PI of an
+        NSF ACCESS allocation, with versioned experiment configurations, staged Slurm launches, and result audits.
+\end{itemize}
 
-  \item Lei, M., Das, A., Master, T. A., \textbf{Dandapat, K.}, Reddipogu, P., Xian, J., Rowe, V., Craft, L., Tabb, K., Cavuoto, L., Bhattacharjya, S., Jo, H. J., Subryan, H., Bo, W., and Xu, W. (2026). Towards AI Agents for Intelligent Voice-Driven Interaction in a Home-Based Stroke Rehabilitation System. University at Buffalo and Georgia State University. Preprint.
+% Heavy divider: graduate work above, undergraduate work below.
+\par\addvspace{7pt}\noindent{\color{accent}\rule{\linewidth}{1.4pt}}\par\vspace{1pt}
+\noindent{\small\scshape\color{accent}Undergraduate research, University at Buffalo}\par\vspace{-2pt}
+\entry{Undergraduate Research Assistant}{Jun 2024 -- Aug 2026\yrs{2 yrs 2 mos}}{Embedded Sensing and Computing Group, University at Buffalo}{Buffalo, NY}
+\scope{Mobile sensing and AI for healthcare and rehabilitation. Advisor: \href{https://cse.buffalo.edu/~wenyaoxu/}{Prof.\ Wenyao Xu}.}
 
-  \item \textbf{Dandapat, K.}, Das, A., Master, T. A., Patel, H., Gherardi, A., Szigeti, M., Reddipogu, P., Bo, W., Lei, M., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., and Xu, W. (2026). Demo: mRehab: A Clinically Grounded Smartphone System for Home Rehabilitation. \textit{MobiCom 2026} (Demo Track). \href{https://doi.org/10.1145/3795866.3848473}{DOI}.
+\subentry{mRehab: home-based stroke rehabilitation (\href{https://mrehab.agency/}{mrehab.agency})}{Nov 2025 -- Aug 2026\yrs{9 mos}}
+\begin{itemize}
+  \item Replaced moving-average smoothing with per-axis \textbf{Kalman filtering} and stillness detection for
+        smartphone IMU data, cutting measurement lag from about 200\,ms to under 20\,ms (HumanSys 2026).
+  \item Added an RMS-jerk smoothness metric and redesigned the props and audio instructions after a
+        community engagement studio with 22 expert consultants.
+  \item Designed a human evaluation for an LLM advisory agent that rates clinical safety (domain experts)
+        separately from preference (end users), over 200 questions and 435 ranked comparisons.
+  \item Built the real-time sensor logging service, multimodal sensor ingest, and AWS staging backend
+        for the app used in outpatient therapy.
+\end{itemize}
 
-  \item Soni, P., \textbf{Dandapat, K.}, Gherardi, A., Bo, W., Li, R., and Xu, W. (2025). OralScan, an AI-Powered Mobile Tool for Geriatric Oral Healthcare: A Formative Usability and Acceptability Study. Planned submission to \textit{Smart Health}.
+\subentry{OralScan: AI-assisted oral screening for older adults}{Jun 2024 -- Feb 2025\yrs{8 mos}}
+\begin{itemize}
+  \item Built a React Native and React platform with a \textbf{YOLOv8} pipeline for guided intraoral capture,
+        multi-class disease detection, and automated tooth numbering across repeat scans.
+  \item Aggregated sequential frames to keep detections stable under hand motion during capture.
+  \item Co-authored a community engagement study with 13 older adults showing the app works best with a
+        caregiver as the operator; presented to clinicians at CTSI and at SURC.
+\end{itemize}
 
-  \item Peng, J., Liu, C., Luo, Y., and \textbf{Dandapat, K.} (2025). Accelerating Multimetallic Catalyst Discovery with Robotics and Agentic AI. \textit{ChemRxiv}, version 1. DOI: \href{https://doi.org/10.26434/chemrxiv-2025-13n3f}{10.26434/chemrxiv-2025-13n3f}.
+\subentry{OrthoScan: remote orthodontic monitoring}{Feb 2025 -- Oct 2025\yrs{8 mos}}
+\begin{itemize}
+  \item Combined object detection with depth-assisted measurement to quantify tooth movement between
+        visits in both image and world coordinates.
+  \item Reconstructed 3D dental structures from intraoral scans with pretrained GNNs for mesh processing,
+        turning photo sequences into calibrated progress measurements.
+\end{itemize}
 
-  \item Peng, J., et al.\ (2024). Learning Ordering in Crystalline Materials with Symmetry-Aware Graph Neural Networks. \textit{arXiv} preprint \href{https://arxiv.org/abs/2409.13851}{arXiv:2409.13851}. Contributed benchmarking and revisions.
-\end{cvlist}
+\entry{Undergraduate Researcher}{Jun 2025 -- Jul 2026\yrs{1 yr 1 mo}}{Peng Research Lab, University at Buffalo}{Buffalo, NY}
+\scope{Machine learning for materials discovery. Advisor: \href{https://ubwp.buffalo.edu/jiayu-peng-lab/}{Prof.\ Jiayu Peng}.}
 
-% ════════════════════════════════════════════════════════════════════════════
-%  RESEARCH PRESENTATIONS
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Research Presentations}
-\begin{cvlist}
-  \item Oral presentation and live demo, CTSI Research Group of Doctors, Nurses, and Medical Students (April 2024)
-  \item Oral presentation, SUNY Undergraduate Research Conference (SURC) (April 2024)
-\end{cvlist}
+\subentry{Equivariant interatomic potentials with alchemical extensions}{Dec 2025 -- Jul 2026\yrs{7 mos}}
+\begin{itemize}
+  \item Extended an alchemical graph construction from \textbf{MACE} to two additional equivariant interatomic
+        potentials (\textbf{eSEN}, \textbf{UMA}), making composition differentiable over disordered
+        structures without retraining, and designed composition-aware routing for UMA's mixture-of-experts backbone.
+  \item Found and fixed a reference-energy error that caused discontinuities of about 15\,eV near pure compositions.
+  \item Wrote a verification suite that checks energies, forces, stresses, and gradients to roughly $10^{-7}$\,eV.
+\end{itemize}
 
-% ════════════════════════════════════════════════════════════════════════════
-%  SELECTED PROJECTS
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Selected Projects}
-
-\projectentry{\href{https://dkritarth.com/PaddockPsychRL/}{PaddockPsychRL} \textnormal{[\href{https://github.com/Kritarth-Dandapat/PaddockPsychRL}{GitHub}]}}{Multi-Agent Reinforcement Learning}
-\begin{cvlist}
-  \item Built a multi-agent reinforcement learning framework that integrates Formula 1 temporal performance signals into agent psychology models within \textbf{PettingZoo} cooperative environments, mapping real-world behavioral dynamics to learned policy structure.
-  \item Constructed driver-specific agent profiles from \textbf{FastF1} 2025 lap-time consistency metrics, using temporal performance variability as per-agent action-noise scales to reflect decision-making under pressure.
-  \item Benchmarked tabular Q-learning and \textbf{MAPPO} against psychology-conditioned policies. Psychology-aware agents raised the Strategy Resilience Score from 0.54 to 0.63 under noisy multi-agent coordination.
-\end{cvlist}
-\techstack{Python, FastF1, PettingZoo, \textbf{Ray RLlib}, MAPPO, Q-learning}
-
-\entrydivider
-
-\projectentry{Other Projects}{Computer Vision}
-\begin{cvlist}
-  \item \textbf{Marine Guardian}: geometric classifier combined with \textbf{MobileNetV2} for ship detection in satellite imagery. Achieved 98.72 percent classification accuracy, benchmarked against EfficientNet and ResNet-50 baselines.
-  \item \textbf{Density-Based Crowd Counting}: \textbf{CSRNet} trained in \textbf{PyTorch} for per-pixel density estimation in heavily occluded surveillance scenes, avoiding the failure modes common to bounding-box detectors.
-  \item \textbf{Facial Expression Benchmark}: controlled comparison of CNN, ResNet-34, and Vision Transformer backbones for emotion recognition. Best configuration reached 87.5 percent top-1 accuracy.
-\end{cvlist}
-
-% ════════════════════════════════════════════════════════════════════════════
-%  PROFESSIONAL EXPERIENCE
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Professional Experience}
-
-\roleentry{Teaching Assistant, CSE 341: Computer Architecture}{January 2026 -- May 2026}{Department of Computer Science and Engineering, University at Buffalo}{Buffalo, NY}
-\begin{cvlist}
-  \item Ran weekly tutorial sessions on \textbf{Assembly} and \textbf{VHDL} for more than 30 students, live-coding solutions to problems in cache design, memory hierarchies, and instruction pipelining.
-  \item Led recitations covering processor pipeline stages, hazard detection, and cache replacement policies. Developed worked examples and problem sets to reinforce lecture material.
-  \item Held weekly office hours, graded exams and assignments, and supported more than 100 students on Piazza throughout the semester.
-\end{cvlist}
-
-\entrydivider
-
-\roleentry{Tutor and Peer-Assisted Leader (PAL)}{August 2024 -- December 2025}{Tutoring and Academic Support Services (TASS), University at Buffalo}{Buffalo, NY}
-\begin{cvlist}
-  \item Served as PAL for STA 119 (Introduction to Statistics). Designed weekly worksheets aligned to recent lectures and led two 50-minute collaborative sessions per week. Course feedback indicated roughly a 30 percent improvement in quiz performance.
-  \item Provided one-on-one tutoring across seven courses, STA 119, CSE 115, CSE 116, CSE 220, MTH 141, and MTH 142, covering introductory programming, data structures, and calculus.
-\end{cvlist}
-
-\entrydivider
-
-\roleentry{Founder, Inference Foundry}{May 2026 -- Present}{Open Research Software Initiative}{Remote}
-\begin{cvlist}
-  \item Launched an open-source initiative building reproducible ML inference tooling and shared contributor infrastructure for the scientific ML community (\href{https://inference-foundry.rweb.site}{inference-foundry.rweb.site}).
-\end{cvlist}
-
-\entrydivider
-
-\roleentry{Founder and Vice President}{October 2023 -- May 2024}{UB National Student Data Corps (NSDC)}{Buffalo, NY}
-\begin{cvlist}
-  \item Co-founded the UB chapter. Launched the chapter website, organized data science workshops, and built networking programs connecting undergraduates to research and industry opportunities.
-\end{cvlist}
+\subentry{Perovskite ordering with symmetry-aware GNNs}{Jun 2025 -- Nov 2025\yrs{5 mos}}
+\begin{itemize}
+  \item Benchmarked symmetry-aware GNNs (including \textbf{ALIGNN}) on ordering-dependent energetics in perovskites,
+        contributing results and revised analysis to \href{https://arxiv.org/abs/2409.13851}{arXiv:2409.13851} and its open-source code.
+  \item Moved the lab's experiment tracking from SigOpt to \textbf{Weights \& Biases} and automated training loops,
+        hyperparameter sweeps, and evaluation across architectures.
+  \item Co-authored a perspective on robotics and agentic AI for multimetallic catalyst discovery (\textit{AI Agent}, 2025).
+\end{itemize}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  HONORS AND AWARDS
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Honors and Awards}
-\begin{cvlist}
-  \item \textbf{PEARL Award}: \$2,500 competitive undergraduate research grant, University at Buffalo Experiential Learning Network (November 2025)
-  \item \textbf{Health Futures Challenge}: Second place (\$1,000) for OralScan, University at Buffalo (Spring 2026)
-  \item \textbf{Cybersecurity Excellence}: Top 100 globally, Northeastern Cybersecurity C2C Finals. 10th place in world finals (2025)
-  \item \textbf{Collegiate Lockdown}: One of the top two teams representing UB. 4th place in finals (2025)
-  \item \textbf{Dean's List}: University at Buffalo (Fall 2023, Spring 2024, Fall 2024)
-  \item \textbf{Presidential Scholarship}: \$15,000 per year
-\end{cvlist}
+\cvsection{Grants, Awards, and Honors}
+\dated{\textbf{NSF ACCESS allocation} (PI), CIS262206: GPU time for adversarial attacks on AI ensemble weather models}{2026}
+\dated{\textbf{Runner-up Award}, ACM MobiCom 2026 Student Research Competition, for the mRehab demo paper}{2026}
+\dated{\textbf{Second place} (\$1,000), UB Health Futures Challenge, for OralScan}{2026}
+\dated{\textbf{PEARL Award} (\$2,500), competitive undergraduate research grant, UB Experiential Learning Network}{2025}
+\dated{\textbf{10th place worldwide}, Cybersecurity C2C CTF Finals, Northeastern University}{2025}
+\dated{\textbf{4th place}, Collegiate Lockdown finals, one of two teams representing UB}{2025}
+\dated{\textbf{Presidential Scholarship} (\$15,000 per year) and \textbf{Dean's List}, University at Buffalo}{2023 -- 2026}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  COMPETITIONS AND CHALLENGES
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Competitions and Challenges}
-\begin{cvlist}
-  \item IAA AppXcelerate Application, University at Buffalo (January to March 2025), OralScan
-  \item Russell L.\ Agrusa CSE Student Innovation Competition (November 2024), team member, OralScan
-  \item Aging Innovations Challenge (November 2024), team member, OralScan
-  \item Community Champions for Disability Health Challenge (October 2024), OralScan
-\end{cvlist}
+\cvsection{Presentations}
+\dated{OralScan: talk and live demo at the UB Clinical and Translational Science Institute (CTSI); talk at SURC}{2025}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  TECHNICAL SKILLS
-% ════════════════════════════════════════════════════════════════════════════
-\section*{Technical Skills}
-\begin{cvlist}
-  \item \textbf{Languages:} Python, JavaScript, Java, C++, Rust
-  \item \textbf{Machine learning and AI:} PyTorch, TensorFlow, \textbf{JAX}, computer vision, deep learning, graph neural networks (GNNs), YOLOv8, Vision Transformer (ViT), reinforcement learning (MAPPO, Q-learning), Ray RLlib
-  \item \textbf{Weather and spatiotemporal ML:} GraphCast, GenCast, NeuralGCM, WeatherBench 2, deterministic and probabilistic forecast evaluation, ensemble verification
-  \item \textbf{Scientific ML and materials:} ALIGNN, machine learning interatomic potentials (MLIPs), MACE, E(3)-equivariant MPNNs, Weights \& Biases, PyTorch Geometric
-  \item \textbf{Software engineering:} React, React Native, Node.js, Django, Git, CUDA, OpenCV, NumPy, Matplotlib
-  \item \textbf{Databases and cloud:} MongoDB, SQL, Firebase, SQLite, AWS, Google Colab, Firebase Hosting
-\end{cvlist}
+\cvsection{Teaching}
+\entry{Teaching Assistant, CSE 341: Computer Architecture}{Jan 2026 -- May 2026\yrs{4 mos}}{University at Buffalo}{Buffalo, NY}
+\begin{itemize}
+  \item Taught weekly Assembly and VHDL tutorials and recitations on pipelining, hazards, and caches for 30+ students; supported 100+ students through office hours, grading, and Piazza.
+\end{itemize}
+\entry{Peer-Assisted Learning Leader and Tutor}{Aug 2024 -- Dec 2025\yrs{1 yr 4 mos}}{Tutoring and Academic Support Services, University at Buffalo}{Buffalo, NY}
+\begin{itemize}
+  \item Led twice-weekly sessions for STA 119 (Introduction to Statistics) and tutored seven courses in programming, data structures, and calculus.
+\end{itemize}
 
 % ════════════════════════════════════════════════════════════════════════════
-%  RESEARCH INTERESTS
+\cvsection{Selected Projects}
+\dated{\textbf{\href{https://dkritarth.com/scopewatch/}{Scopewatch}}: security gateway that checks AI agent tool calls against a declared task scope before they run}{2026}
+\dated{\textbf{\href{https://dkritarth.com/PaddockPsychRL/}{PaddockPsychRL}}: multi-agent RL (MAPPO, Ray RLlib) with driver-specific noise profiles learned from Formula~1 telemetry}{2026}
+\dated{\textbf{\href{https://dkritarth.com/Vellum/}{Vellum}}: local-first workspace for reading research papers with an AI assistant over the Agent Client Protocol}{2026}
+\dated{\textbf{\href{https://inference-foundry.rweb.site/}{Inference Foundry}} (founder): open-source tooling for reproducible ML inference in scientific research}{2026}
+
 % ════════════════════════════════════════════════════════════════════════════
-\section*{Research Interests}
-\begin{cvlist}
-  \item Spatiotemporal machine learning and deterministic, probabilistic, and hybrid deep learning based weather forecasting
-  \item Adversarial robustness of learned weather ensembles under physically constrained perturbations to initial conditions
-  \item Geometric and equivariant deep learning, and graph neural networks for structured data
-  \item Computer vision and sequence modeling for healthcare and scientific applications
-  \item Machine learning for materials science and scientific discovery
-\end{cvlist}
+\cvsection{Service and Leadership}
+\dated{Subreviewer, IEEE BigData 2026 (papers assigned by Dr.\ Pang-Ning Tan)}{2026}
+\dated{Co-founder and Vice President, UB chapter of the National Student Data Corps}{2023 -- 2024\yrs{7 mos}}
+
+% ════════════════════════════════════════════════════════════════════════════
+\cvsection{Technical Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{ML}         & PyTorch, JAX, PyTorch Geometric, TensorFlow, Ray RLlib, Weights \& Biases \\
+  \textbf{Weather ML} & AIFS ENS (Anemoi), GenCast, WeatherNext~2, GraphCast, NeuralGCM; ERA5, WeatherBench~2 \\
+  \textbf{Methods}    & adversarial attacks, diffusion models, GNNs and graph transformers, equivariant networks, CRPS \\
+  \textbf{HPC}        & Slurm, H200 and GH200 GPUs, CUDA, XLA; NCSA Delta, TACC Vista, MSU ICER \\
+  \textbf{Languages}  & Python, C++, Java, TypeScript, Rust, SQL; React Native, Node.js, AWS, Docker, Git
+\end{tabularx}
 
 \end{document}

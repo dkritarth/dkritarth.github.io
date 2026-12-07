@@ -12,6 +12,8 @@ export interface Publication {
   citation?: string;
   /** Names (as they appear in `authors`) that share first authorship, e.g. ['Liu, E.', 'Dandapat, K.'] */
   equalContribution?: string[];
+  /** Award received by this paper, shown as a highlighted badge. */
+  award?: string;
   /** Conference poster; files live under `public/data/publications/posters/` */
   poster?: {
     /** URL path to the PDF, e.g. `/data/publications/posters/<slug>-poster.pdf` */

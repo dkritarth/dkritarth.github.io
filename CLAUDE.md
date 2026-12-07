@@ -17,8 +17,7 @@ There are no tests and no linter config in this repo.
 
 **Stack:** React 19 + TypeScript + Vite, served at `dkritarth.com` by a Cloudflare Worker with static assets (`wrangler.jsonc`, Worker `dkritarth-site`, route `dkritarth.com/*`).
 
-**Deployment is automatic:** every push to `main` runs `.github/workflows/deploy-cloudflare.yml` (npm ci, build, apply D1 migrations, `wrangler deploy`), using the `CLOUDFLARE_API_TOKEN` repo secret. The Worker script (`worker/index.js`) runs on every request:
-- `/api/*`: view-counter API.
+**Deployment is automatic:** every push to `main` runs `.github/workflows/deploy-cloudflare.yml` (npm ci, build, `wrangler deploy`), using the `CLOUDFLARE_API_TOKEN` repo secret. The Worker script (`worker/index.js`) runs on every request:
 - Portfolio routes (first path segment in `SITE_ROUTES`: about, research, publications, projects, news, blog, plus legacy notes/education): a file from `dist/` if it exists, else `index.html` with a 200.
 - Other files in `dist/` (`/assets/`, `/data/`, `sitemap.xml`, ...): served as is.
 - Anything else goes to the zone origin, **GitHub Pages**, which still hosts the project sites at `dkritarth.com/<repo>/` (scopewatch, Vellum, FreeFlow, context-kernel, PaddockPsychRL, skills-personal, CSE-840-Demo). Keep the DNS records pointing at GitHub and keep GitHub Pages enabled on `dkritarth.github.io` with custom domain `dkritarth.com`, or those break. If you add a portfolio route, add it to `SITE_ROUTES` too, and never name a route the same as a project repo.
@@ -50,18 +49,9 @@ When adding or updating content (new publication, news item, project, etc.), edi
 
 If you add a new route (new `SitePage` value), update `ROUTES` in `postbuild-seo.mjs`, `PAGE_PATHS` and `SEO` in `seoMeta.ts`, the switch in `App.tsx`, `ALLOWED_PAGES` in `useSiteRoute.ts`, and `SITE_ROUTES` in `worker/index.js`.
 
-### View counters (blog views, site visits)
+### Worker
 
-The site Worker (`worker/index.js`, D1 database `blog-views`, table `views`) serves counts on the same domain:
-
-- `POST /api/views/<slug>` counts a post view, `GET /api/views/<slug>` reads it, `GET /api/views` returns `{ total, posts }` for all posts.
-- `POST|GET /api/visits` is the whole-site visit counter (stored as row `_site`).
-
-Client code is `viewCounts.ts`. `components/ViewCount.tsx` shows views on a post page, `BlogList`/`BlogCard` show the total and per-post counts, `Footer` shows site visits. Each browser counts once per post (localStorage) and once per session for site visits (sessionStorage). On localhost it only reads, never increments.
-
-**New blog posts need no counter setup.** The Worker only accepts slugs listed as `/blog/<slug>/` in the live `sitemap.xml`, so a post starts counting once it is published (not `draft`) and deployed. Draft posts don't show a count.
-
-Worker changes: edit `worker/index.js`. Schema changes: add a new SQL file in `worker/migrations/`. Both ship automatically on push to `main` (CI applies migrations, then deploys).
+Worker changes: edit `worker/index.js`. They ship automatically on push to `main`.
 
 ### Theming
 

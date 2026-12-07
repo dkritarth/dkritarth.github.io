@@ -50,7 +50,7 @@ const SEO: Record<SitePage, { title: string; description: string }> = {
   publications: {
     title: `Publications · ${SITE_NAME}`,
     description:
-      'Papers, preprints, and demo tracks across healthcare AI, computational materials science, and rehabilitation systems. Venues include Smart Health, HumanSys, MobiComm, ChemRxiv, and arXiv.',
+      'Journal and workshop papers, demos, and preprints across healthcare AI, rehabilitation systems, and machine learning for materials. Venues include the journal AI Agent, ACM MobiCom, and the HumanSys workshop.',
   },
   projects: {
     title: `Projects · ${SITE_NAME}`,

@@ -45,7 +45,7 @@ export const Header: React.FC = () => {
           }`}
         >
           <img
-            src="/data/dkritarth_logo.png"
+            src="/data/dkritarth_logo_256.png"
             alt=""
             aria-hidden
             className="w-9 h-9 object-contain shrink-0"
