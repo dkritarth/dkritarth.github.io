@@ -13,6 +13,11 @@
 // First path segments owned by the portfolio SPA (see useSiteRoute.ts; notes/education are legacy aliases).
 const SITE_ROUTES = new Set(['', 'about', 'research', 'publications', 'projects', 'news', 'blog', 'notes', 'education']);
 
+// Folders that only exist in dist/. A missing file here is a real 404, never a pass-through:
+// GitHub Pages still holds an old build of this site, so passing through would serve stale
+// files that were deleted on purpose (e.g. the old resume PDF).
+const OWNED_FOLDERS = new Set(['data', 'assets']);
+
 function serveSpaShell(request, env) {
   return env.ASSETS.fetch(new Request(new URL('/', request.url), request));
 }
@@ -28,7 +33,7 @@ export default {
     }
 
     const asset = await env.ASSETS.fetch(request);
-    if (asset.status !== 404) return asset;
+    if (asset.status !== 404 || OWNED_FOLDERS.has(first)) return asset;
 
     // Not ours: hand off to GitHub Pages (the zone's origin) for project sites.
     return fetch(request);
