@@ -75,10 +75,9 @@ import type {
 import { NEWS_ITEMS } from './newsItems';
 import { PENG_CREDLY_MLIP_UMA, PENG_CREDLY_PEROVSKITE_GNN } from './pengCredly';
 
-/** PDF downloads in public/data/. Resume is the one-page shortened version of the full CV. */
+/** PDF downloads in public/data/. */
 export const DOCUMENT_URLS = {
   cv: '/data/CV%20-%20Kritarth%20Dandapat.pdf',
-  resume: '/data/Resume%20-%20Kritarth%20Dandapat.pdf',
 } as const;
 
 export const CONTACT_INFO = {

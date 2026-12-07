@@ -1,31 +1,20 @@
 import React from 'react';
-import { Monitor, Moon, Sun } from 'lucide-react';
-import { useTheme, type ThemePreference } from '../theme';
+import { Moon, Sun } from 'lucide-react';
+import { useTheme } from '../theme';
 
-const LABELS: Record<ThemePreference, string> = {
-  system: 'Theme: follows system setting',
-  light: 'Theme: light',
-  dark: 'Theme: dark',
-};
-
-const ICONS: Record<ThemePreference, React.ReactNode> = {
-  system: <Monitor size={17} aria-hidden />,
-  light: <Sun size={17} aria-hidden />,
-  dark: <Moon size={17} aria-hidden />,
-};
-
-/** Cycles system → light → dark. The choice is saved in localStorage when it is not "system". */
+/** Switches between light and dark. The first visit follows the OS setting; a click saves the choice. */
 export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }) => {
-  const { preference, cycle } = useTheme();
+  const { theme, toggle } = useTheme();
+  const next = theme === 'dark' ? 'light' : 'dark';
   return (
     <button
       type="button"
-      onClick={cycle}
-      title={`${LABELS[preference]} (click to change)`}
-      aria-label={`${LABELS[preference]}. Activate to change.`}
+      onClick={toggle}
+      title={`Switch to ${next} mode`}
+      aria-label={`Switch to ${next} mode`}
       className={`inline-flex items-center justify-center rounded-md p-2 text-ink-700 hover:bg-ink-100 hover:text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-400 transition-colors ${className}`}
     >
-      {ICONS[preference]}
+      {theme === 'dark' ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
     </button>
   );
 };

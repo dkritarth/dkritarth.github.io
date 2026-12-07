@@ -15,18 +15,18 @@ const variants: Record<Variant, string> = {
     'justify-center border border-ink-900 text-ink-900 px-4 py-3 mt-3 hover:bg-ink-900 hover:text-ink-50 w-full',
 };
 
-export const CvDownloadLink: React.FC<{ variant: Variant; doc?: 'cv' | 'resume' }> = ({ variant, doc = 'cv' }) => {
+export const CvDownloadLink: React.FC<{ variant: Variant }> = ({ variant }) => {
   const isMobile = variant === 'headerMobile';
   return (
     <a
-      href={DOCUMENT_URLS[doc]}
+      href={DOCUMENT_URLS.cv}
       target="_blank"
       rel="noopener noreferrer"
       className={`${base} ${variants[variant]} ${isMobile ? 'flex' : ''}`}
-      title={doc === 'cv' ? 'Full academic CV (PDF)' : 'One-page resume (PDF)'}
+      title="Full academic CV (PDF)"
     >
       <FileDown size={isMobile ? 18 : 15} aria-hidden />
-      {doc === 'resume' ? 'Resume (PDF)' : variant === 'hero' ? 'CV (PDF)' : 'CV'}
+      {variant === 'hero' ? 'CV (PDF)' : 'CV'}
     </a>
   );
 };

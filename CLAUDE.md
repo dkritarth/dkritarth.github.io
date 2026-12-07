@@ -55,7 +55,7 @@ Worker changes: edit `worker/index.js`. They ship automatically on push to `main
 
 ### Theming
 
-Light/dark mode is class-based (`html.dark`). The `ink-*`, `surface` and `deep` colors in the Tailwind config (`index.html`) are CSS variables, so existing `text-ink-*` / `bg-ink-*` classes flip automatically; use `bg-surface` instead of `bg-white`, and `text-ink-50` (not `text-white`) on `bg-ink-900` buttons. Always-dark elements (footer, image overlays, code blocks) use `bg-deep` or `bg-black/*`. `theme.ts` holds the system/light/dark preference (saved in `localStorage` under `theme`); an inline script in `index.html` applies it before first paint.
+Light/dark mode is class-based (`html.dark`). The `ink-*`, `surface` and `deep` colors in the Tailwind config (`index.html`) are CSS variables, so existing `text-ink-*` / `bg-ink-*` classes flip automatically; use `bg-surface` instead of `bg-white`, and `text-ink-50` (not `text-white`) on `bg-ink-900` buttons. Always-dark elements (footer, image overlays, code blocks) use `bg-deep` or `bg-black/*`. The header toggle switches light/dark only. `theme.ts` follows the OS setting until the visitor clicks, then saves the choice in `localStorage` under `theme`; an inline script in `index.html` applies it before first paint.
 
 ### Typography
 
@@ -67,7 +67,7 @@ Images and PDFs live under `public/data/`:
 - `public/data/news/<id>/` — news timeline photos (id matches `NewsItem.id`)
 - `public/data/research/<id>/` — research figures (id matches `ResearchSubproject.id`)
 - `public/data/projects/<slug>/` — project screenshots (slug matches `Project.slug`)
-- `public/data/CV%20-%20Kritarth%20Dandapat.pdf` and `Resume%20-%20Kritarth%20Dandapat.pdf`
+- `public/data/CV%20-%20Kritarth%20Dandapat.pdf` (the only PDF download; there is no separate resume)
 
 `newsItems.ts` exports `newsImagePath(id, file)` and `newsMedia(file)` helpers for building correct `/data/news/...` paths.
 

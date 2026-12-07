@@ -2,7 +2,6 @@ import React from 'react';
 import { Section } from './Section';
 import {
   CONTACT_INFO,
-  DOCUMENT_URLS,
   RESEARCH_PLACEMENTS,
   SKILLS,
   AWARDS,
@@ -34,16 +33,6 @@ export const About: React.FC = () => {
             <p key={i}>{paragraph}</p>
           ))}
 
-          <p className="text-[14px] text-ink-500">
-            <a
-              href={DOCUMENT_URLS.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink-600 underline underline-offset-4 decoration-accent/60 hover:text-accent"
-            >
-              Resume (PDF)
-            </a>
-          </p>
 
           <p>
             I also founded{' '}

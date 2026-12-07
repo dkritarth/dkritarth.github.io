@@ -74,7 +74,6 @@ export const Hero: React.FC = () => {
               Explore research <ArrowRight size={16} className="opacity-90" aria-hidden />
             </AppLink>
             <CvDownloadLink variant="hero" />
-            <CvDownloadLink variant="hero" doc="resume" />
             <a
               href={`mailto:${CONTACT_INFO.email}`}
               className="inline-flex items-center justify-center px-5 py-3 text-[15px] font-semibold text-ink-900 border border-ink-200 rounded-lg hover:bg-ink-50 focus:outline-none focus:ring-2 focus:ring-ink-400 focus:ring-offset-2 transition-all duration-200"

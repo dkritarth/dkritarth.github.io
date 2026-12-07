@@ -1,25 +1,24 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-export type ThemePreference = 'system' | 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
-const ORDER: ThemePreference[] = ['system', 'light', 'dark'];
+const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
 
-function readPreference(): ThemePreference {
+/** The saved choice, or null when the visitor has never toggled (then the OS setting decides). */
+function readSaved(): Theme | null {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     // Storage can be blocked (private mode); fall back to the system setting.
   }
-  return 'system';
+  return null;
 }
 
 /** Toggles the `dark` class on <html>; the inline script in index.html applies it before first paint. */
-function applyPreference(preference: ThemePreference): void {
-  const dark =
-    preference === 'dark' ||
-    (preference === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+function applyTheme(theme: Theme): void {
+  const dark = theme === 'dark';
   document.documentElement.classList.toggle('dark', dark);
   document
     .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
@@ -27,26 +26,31 @@ function applyPreference(preference: ThemePreference): void {
 }
 
 // Module-level store so every toggle instance (desktop and mobile header) shows the same state.
-let current: ThemePreference = typeof window === 'undefined' ? 'system' : readPreference();
+let saved: Theme | null = typeof window === 'undefined' ? null : readSaved();
+let current: Theme =
+  typeof window === 'undefined' ? 'light' : saved ?? (darkQuery().matches ? 'dark' : 'light');
 const listeners = new Set<() => void>();
 
-function setPreference(next: ThemePreference): void {
+function setTheme(next: Theme, persist: boolean): void {
   current = next;
-  try {
-    if (next === 'system') window.localStorage.removeItem(STORAGE_KEY);
-    else window.localStorage.setItem(STORAGE_KEY, next);
-  } catch {
-    // The choice still applies for this visit.
+  if (persist) {
+    saved = next;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // The choice still applies for this visit.
+    }
   }
-  applyPreference(next);
+  applyTheme(next);
   listeners.forEach((listener) => listener());
 }
 
 if (typeof window !== 'undefined') {
-  applyPreference(current);
-  window
-    .matchMedia('(prefers-color-scheme: dark)')
-    .addEventListener('change', () => current === 'system' && applyPreference('system'));
+  applyTheme(current);
+  // Until the visitor picks a theme, follow OS changes live.
+  darkQuery().addEventListener('change', (event) => {
+    if (saved === null) setTheme(event.matches ? 'dark' : 'light', false);
+  });
 }
 
 function subscribe(listener: () => void): () => void {
@@ -54,8 +58,8 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
-export function useTheme(): { preference: ThemePreference; cycle: () => void } {
-  const preference = useSyncExternalStore(subscribe, () => current, () => 'system' as ThemePreference);
-  const cycle = useCallback(() => setPreference(ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]), []);
-  return { preference, cycle };
+export function useTheme(): { theme: Theme; toggle: () => void } {
+  const theme = useSyncExternalStore(subscribe, () => current, () => 'light' as Theme);
+  const toggle = useCallback(() => setTheme(current === 'dark' ? 'light' : 'dark', true), []);
+  return { theme, toggle };
 }
