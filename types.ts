@@ -161,6 +161,8 @@ export interface NewsItem {
   /** 1–12 for ordering; use 6 for “Spring” mid-year awards if month unknown */
   month: number;
   headline: string;
+  /** Undergraduate work: stays on the News page but is left out of the home page */
+  undergraduate?: boolean;
   /** Optional extra sentence shown under the headline */
   summary?: string;
   /** Figures, screenshots, or photos (e.g. LinkedIn post captures) */

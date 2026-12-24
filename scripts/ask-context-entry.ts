@@ -73,7 +73,7 @@ list(CERTIFICATIONS);
 
 section('News', 'news');
 for (const { items } of getNewsByYear()) {
-  list(items.map((n) => `${formatNewsMonth(n.month)} ${n.year}: ${n.headline}${n.summary ? `. ${n.summary}` : ''}`));
+  list(items.map((n) => `${formatNewsMonth(n.month)} ${n.year}${n.undergraduate ? ' (undergraduate work)' : ''}: ${n.headline}${n.summary ? `. ${n.summary}` : ''}`));
 }
 
 section('Blog posts', 'blog');

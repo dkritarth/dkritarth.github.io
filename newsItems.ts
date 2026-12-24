@@ -82,6 +82,7 @@ export const NEWS_ITEMS: NewsItem[] = [
   },
   {
     id: 'mobicom-src-runner-up-2026',
+    undergraduate: true,
     year: 2026,
     month: 10,
     headline: 'mRehab demo paper wins Runner-up Award at the ACM MobiCom 2026 Student Research Competition',
@@ -94,6 +95,7 @@ export const NEWS_ITEMS: NewsItem[] = [
   },
   {
     id: 'humansys-2026-submissions',
+    undergraduate: true,
     year: 2026,
     month: 10,
     headline: 'Two HumanSys workshop papers and a demo accepted at ACM MobiCom 2026',

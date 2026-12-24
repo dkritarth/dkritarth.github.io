@@ -12,7 +12,8 @@ const SELECTED_PAPERS = PUBLICATIONS.filter((p) => p.selected);
 const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
 const LATEST_NEWS = getNewsByYear()
   .flatMap((group) => group.items)
-  .slice(0, 4);
+  .filter((item) => !item.undergraduate)
+  .slice(0, 3);
 
 const headingClass = 'text-[14px] font-medium uppercase tracking-wider text-ink-500';
 const linkClass =
@@ -105,23 +106,6 @@ export const Hero: React.FC = () => {
             </AppLink>
           </p>
 
-          <section aria-labelledby="home-papers" className="max-w-2xl space-y-3">
-            <h2 id="home-papers" className={headingClass}>Selected papers</h2>
-            <ul className="space-y-4">
-              {SELECTED_PAPERS.map((paper) => (
-                <li key={paper.title} className="text-[16px] text-ink-700">
-                  <a href={paper.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {paper.title}
-                  </a>
-                  <p className="mt-1">{paper.award ? `${paper.venue}. ${paper.award}.` : paper.venue}</p>
-                </li>
-              ))}
-            </ul>
-            <AppLink href="/publications/" className={`inline-block text-[16px] ${linkClass}`}>
-              All publications →
-            </AppLink>
-          </section>
-
           <section aria-labelledby="home-projects" className="max-w-2xl space-y-3">
             <h2 id="home-projects" className={headingClass}>Featured projects</h2>
             <ul className="space-y-2">
@@ -148,6 +132,23 @@ export const Hero: React.FC = () => {
             </ul>
             <AppLink href="/news/" className={`inline-block text-[16px] ${linkClass}`}>
               All news →
+            </AppLink>
+          </section>
+
+          <section aria-labelledby="home-papers" className="max-w-2xl space-y-3">
+            <h2 id="home-papers" className={headingClass}>Earlier papers, from undergraduate research</h2>
+            <ul className="space-y-4">
+              {SELECTED_PAPERS.map((paper) => (
+                <li key={paper.title} className="text-[16px] text-ink-700">
+                  <a href={paper.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {paper.title}
+                  </a>
+                  <p className="mt-1">{paper.award ? `${paper.venue}. ${paper.award}.` : paper.venue}</p>
+                </li>
+              ))}
+            </ul>
+            <AppLink href="/publications/" className={`inline-block text-[16px] ${linkClass}`}>
+              All publications →
             </AppLink>
           </section>
 

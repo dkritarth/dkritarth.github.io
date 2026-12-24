@@ -5,8 +5,8 @@ import { AppLink } from './AppLink';
 
 const EXAMPLES = [
   'What does Kritarth research?',
-  'What is the mRehab award paper about?',
-  'Has Kritarth worked with JAX?',
+  'Which weather models does Kritarth study?',
+  'What is Scopewatch?',
 ];
 const MAX_LENGTH = 300;
 
