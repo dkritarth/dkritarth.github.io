@@ -2,6 +2,8 @@
 export type SitePage = 'home' | 'about' | 'research' | 'publications' | 'projects' | 'news' | 'blog';
 
 export interface Publication {
+  /** Listed under Selected papers on the home page */
+  selected?: boolean;
   title: string;
   authors: string;
   venue: string;
@@ -97,6 +99,8 @@ export interface ResearchPlacement {
 
 export interface Project {
   title: string;
+  /** Lead projects: shown first on Projects and listed on the home page */
+  featured?: boolean;
   /** Display period, e.g. 'Jul 2026 – Present' */
   period: string;
   /** Machine-sortable start month, 'YYYY-MM' */

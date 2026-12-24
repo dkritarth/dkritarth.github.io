@@ -99,14 +99,15 @@ export const CONTACT_INFO = {
   professionalSummary: [
     'I am a Computer Science PhD student and Graduate Research Assistant in the Data Mining Laboratory at Michigan State University, advised by Dr. Pang-Ning Tan. As part of the NSF GeoArmor project, I study the adversarial robustness of machine learning weather models.',
     'Modern ML weather models such as ECMWF’s AIFS ENS and Google DeepMind’s GenCast and WeatherNext 2 produce ensemble forecasts instead of a single trajectory. I study how small, physically plausible changes to the initial atmosphere reshape the whole ensemble, looking past the mean to the spread, asymmetry, and tails that decisions about heat waves, wind power, and other extremes depend on.',
-    'To study this, I build differentiable attack pipelines in PyTorch and JAX that backpropagate through multi-day autoregressive rollouts to the initial conditions, and I design attacks that target the shape of the forecast distribution. I run these experiments on GPU clusters at MSU, NCSA Delta, and TACC Vista under an NSF ACCESS allocation on which I am the PI.',
+    'To study this, I build differentiable attack pipelines in PyTorch and JAX that backpropagate through multi-day autoregressive rollouts to the initial conditions, and I design attacks that target the shape of the forecast distribution. I run these experiments on GPU clusters at MSU, NCSA Delta, and TACC Vista.',
     'Before MSU, I completed a B.S. in Computer Science (minor in Statistics) at the University at Buffalo in three years. With the Embedded Sensing and Computing Group, I built mobile health systems (mRehab, OralScan, OrthoScan), which led to two workshop papers at HumanSys 2026 (co-located with ACM MobiCom) and a MobiCom 2026 demo. With the Peng Research Lab, I worked on machine learning for materials, mainly symmetry-aware GNNs and equivariant interatomic potentials.',
   ],
   /** Short intro for the home page */
   landingLead:
     'I am a Computer Science PhD student at Michigan State University, studying the adversarial robustness of machine learning weather models. I test how small, physically plausible changes to the initial atmosphere reshape ensemble forecasts, including their spread and tails, in models such as AIFS ENS, GenCast, and WeatherNext 2. Before MSU, I worked on mobile health and machine learning for materials at the University at Buffalo.',
-  sopSnippet:
-    'My academic journey has been driven by a fascination with the power of artificial intelligence (AI) to solve tangible, human-centric problems. I am driven to move beyond applying known techniques to creating original, high-impact research.',
+  /** Research question that opens the About page */
+  researchQuestion:
+    'If a small, physically plausible change to the starting weather can reshape an entire ensemble forecast, how far can we trust the risks that forecast reports?',
   /** Open research software initiative — featured on Projects, mentioned on About */
   inferenceFoundry: {
     url: 'https://inference-foundry.rweb.site/',
@@ -127,7 +128,7 @@ export const CONTACT_INFO = {
 export const RESEARCH_THREADS: ResearchThread[] = [
   { title: 'Attacks that reshape the ensemble forecast distribution', status: 'In progress' },
   { title: 'Comparing adversarial robustness across AIFS ENS, GenCast, and WeatherNext 2', status: 'Ongoing' },
-  { title: 'Learned perturbation networks to speed up gradient attacks', status: 'Early stage' },
+  { title: 'Learned perturbations for ensemble weather forecasts', status: 'Early stage' },
 ];
 
 export const EDUCATION: Education[] = [
@@ -175,8 +176,9 @@ export const RESEARCH_PLACEMENTS: ResearchPlacement[] = [
           'Built differentiable attack pipelines in PyTorch and JAX that backpropagate a regional forecast objective across multi-day autoregressive rollouts to the initial conditions, using pathwise gradients through each model’s stochastic noise.',
           'Design attacks that reshape the forecast distribution (spread, skewness, kurtosis, and upper quantiles) or shift it toward a target distribution with a divergence loss, under physically bounded perturbation budgets.',
           'Evaluate attacks against published baselines on held-out ensemble members across regions and seasons, using proper scoring rules (CRPS, fair CRPS), ensemble moments, and density estimates.',
-          'Develop a learned perturbation network on the forecast model’s native mesh to speed up and refine iterative gradient attacks.',
-          'Serve as PI on NSF ACCESS allocation CIS262206 (2026), "Investigating Adversarial Vulnerabilities in AI-Based Ensemble Weather Forecasting Models", running experiments on H200 and GH200 GPUs at MSU ICER, NCSA Delta, and TACC Vista.',
+          'Train networks that learn perturbations, as a faster alternative to iterative gradient attacks.',
+          'Serve as PI on NSF ACCESS allocation CIS262206 (2026), "Investigating Adversarial Vulnerabilities in AI-Based Ensemble Weather Forecasting Models".',
+          'Run experiments on H200 and GH200 GPUs at MSU ICER, NCSA Delta, and TACC Vista.',
         ],
         technologies: ['AIFS ENS', 'GenCast', 'WeatherNext 2', 'PyTorch', 'JAX', 'Adversarial attacks', 'Ensemble forecasting', 'Slurm / HPC'],
         links: [
@@ -236,7 +238,7 @@ export const RESEARCH_PLACEMENTS: ResearchPlacement[] = [
         ],
         technologies: ['YOLO', 'GNNs', 'React Native', '3D mesh processing', 'Depth sensing', 'Computer vision'],
         collaboratorsNote:
-          'Collaborators included Dr. Wei Bo, Prof. Wenyao Xu, Alexander Gherardi, and Puru Soni (see https://purusoni.com).',
+          'Collaborators included Dr. Wei Bo, Prof. Wenyao Xu, Alexander Gherardi, and Puru Soni.',
       },
       {
         id: 'mrehab',
@@ -353,6 +355,7 @@ export const PROFESSIONAL_EXPERIENCE: Experience[] = [
 
 export const PUBLICATIONS: Publication[] = [
   {
+    selected: true,
     title: 'Separating Safety from Preference in Clinical LLM Evaluation',
     authors:
       'Dandapat, K., Master, T. A., Das, A., Bo, W., Lei, M., Liu, E., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., and Xu, W.',
@@ -405,15 +408,16 @@ export const PUBLICATIONS: Publication[] = [
     title:
       'AI-Powered Oral Health Screening for Older Adults: A Community Engagement Studio Study',
     authors: 'Soni, P., Dandapat, K., Gherardi, A., Bo, W., Das, A., Li, R., and Xu, W.',
-    venue: 'JMIR (in preparation)',
+    venue: 'JMIR',
     year: '2026',
     status: 'In revision',
     abstract:
       'Background: Among U.S. adults aged 65+, 79% own a smartphone, and the projected geriatric dental disease burden will nearly double by 2050. Mobile health (mHealth) tools for older adults are typically designed around the assumption that the patient is the operator. Whether that assumption fits the reality of the geriatric population is unsettled. Objective: To examine the patient-as-operator assumption through formative human-factors investigation of an AI-powered oral health screening application. Methods: A Community Engagement Studio (N=13, ages 60–76) evaluated OralScan, an AI-powered smartphone application for intraoral disease screening built with the University at Buffalo School of Dental Medicine. Results: Interest in the tool was unanimous (13/13, 100%); half the cohort found the tool easy to use and half did not. During attempted use, participants could not open their mouths wide enough for adequate intraoral exposure, and hand stability was insufficient for steady capture. The discussion converged on the caregiver as the primary operator rather than the patient. Conclusions: AI-powered geriatric health screening tools should be designed primarily as caregiver instruments, with the patient-facing pathway as residual for the subset of older adults who can execute the capture themselves and prefer to.',
     citation:
-      'Soni, P., Dandapat, K., Gherardi, A., Bo, W., Das, A., Li, R., & Xu, W. (2026). AI-powered oral health screening for older adults: A community engagement studio study. Manuscript in preparation for submission to JMIR.',
+      'Soni, P., Dandapat, K., Gherardi, A., Bo, W., Das, A., Li, R., & Xu, W. (2026). AI-powered oral health screening for older adults: A community engagement studio study. Manuscript in revision for JMIR.',
   },
   {
+    selected: true,
     title:
       'Demo: mRehab: A Clinically Grounded Smartphone System for Home Rehabilitation',
     authors: 'Dandapat, K., Das, A., Master, T. A., Patel, H., Gherardi, A., Szigeti, M., Reddipogu, P., Bo, W., Lei, M., Cavuoto, L. A., Bhattacharjya, S., Subryan, H., and Xu, W.',
@@ -469,6 +473,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'scopewatch',
+    featured: true,
     images: [
       {
         src: '/data/projects/scopewatch/scopewatch-site-hero.webp',
@@ -493,6 +498,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'vellum',
+    featured: true,
     images: [
       {
         src: '/data/projects/vellum/vellum-site.webp',
@@ -507,13 +513,37 @@ export const PROJECTS: Project[] = [
     description: [
       'Building a local-first workspace for reading, annotating, and analyzing research papers: ingest a paper from an arXiv ID, DOI, PDF URL, or local file, select a difficult passage, and continue with paper-grounded analysis in chat.',
       'Runs on your own Claude or Codex plan through the Agent Client Protocol (ACP), so it needs no extra subscription or raw API key, and the AI backend can be swapped at runtime.',
-      'Early-stage and in active development: Claude ACP has live smoke evidence; Codex ACP is not yet verified.',
+      'The first public beta (v0.1.1) is available for Apple Silicon Macs under the MIT license. Recorded walkthroughs show the app reading real papers and answering questions through a signed-in Codex account.',
     ],
     technologies: ['Electron', 'React', 'TypeScript', 'Agent Client Protocol (ACP)', 'SQLite', 'PDF.js'],
-    stats: 'Early-stage',
+    stats: 'Public beta · Apple Silicon Mac',
     links: [
+      { label: 'Download beta', href: 'https://github.com/dkritarth/Vellum/releases/tag/v0.1.1-beta.1' },
       { label: 'Project site', href: 'https://dkritarth.com/Vellum/' },
       { label: 'GitHub', href: 'https://github.com/dkritarth/Vellum' },
+    ],
+  },
+  {
+    slug: 'freeflow',
+    images: [
+      {
+        src: '/data/projects/freeflow/freeflow-site.webp',
+        alt: 'FreeFlow project site homepage',
+        caption: 'Project site: publish a local HTML file to a live link',
+      },
+    ],
+    title: 'FreeFlow: Self-Hosted Publishing for AI-Generated Pages',
+    period: 'Jul 2026',
+    startDate: '2026-07',
+    category: 'Developer Tooling',
+    description: [
+      'Turns a local HTML file, such as a plan or mockup written by a coding agent, into a live link with one command.',
+      'A Node command-line tool uploads the page to a Cloudflare Worker that you deploy to your own account. Uploads need a token, and each page can have a PIN.',
+    ],
+    technologies: ['Cloudflare Workers', 'Cloudflare KV', 'Node.js', 'CLI'],
+    links: [
+      { label: 'Project site', href: 'https://dkritarth.com/FreeFlow/' },
+      { label: 'GitHub', href: 'https://github.com/dkritarth/FreeFlow' },
     ],
   },
   {
@@ -543,6 +573,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'paddock-psych-rl',
+    featured: true,
     images: [
       {
         src: '/data/projects/paddock-psych-rl/paddock-psych-rl-learning-curves.webp',
@@ -663,13 +694,26 @@ export const PROJECTS: Project[] = [
 
 export const SKILLS: SkillCategory[] = [
   {
+    category: 'Weather ML',
+    skills: ['AIFS ENS (Anemoi)', 'GenCast', 'WeatherNext 2', 'GraphCast', 'NeuralGCM', 'ERA5', 'WeatherBench 2'],
+  },
+  {
+    category: 'Research methods',
+    skills: ['Adversarial attacks', 'Ensemble evaluation (CRPS)', 'Diffusion models', 'Graph transformers'],
+  },
+  {
+    category: 'High-performance computing',
+    skills: ['Slurm', 'H200 and GH200 GPUs', 'CUDA', 'XLA', 'NCSA Delta', 'TACC Vista', 'MSU ICER'],
+  },
+  {
     category: 'Languages',
-    skills: ['Python', 'JavaScript', 'Java', 'C++', 'Rust'],
+    skills: ['Python', 'C++', 'Java', 'TypeScript', 'JavaScript', 'Rust', 'SQL'],
   },
   {
     category: 'Machine learning and AI',
     skills: [
       'PyTorch',
+      'JAX',
       'TensorFlow',
       'Computer vision',
       'Deep learning',
@@ -693,11 +737,11 @@ export const SKILLS: SkillCategory[] = [
   },
   {
     category: 'Software engineering',
-    skills: ['React', 'React Native', 'Node.js', 'Django', 'Git', 'CUDA', 'OpenCV', 'NumPy', 'Matplotlib'],
+    skills: ['React', 'React Native', 'Node.js', 'Django', 'Docker', 'Git', 'OpenCV', 'NumPy', 'Matplotlib'],
   },
   {
     category: 'Databases and cloud',
-    skills: ['MongoDB', 'SQL', 'Firebase', 'SQLite', 'AWS', 'Google Colab', 'Firebase Hosting'],
+    skills: ['MongoDB', 'Firebase', 'SQLite', 'AWS', 'Google Colab', 'Firebase Hosting'],
   },
 ];
 
@@ -709,13 +753,18 @@ export const CERTIFICATIONS = [
 ];
 
 export const AWARDS = [
-  'PEARL Award — $2,500 competitive undergraduate research grant, University at Buffalo Experiential Learning Network (November 2025)',
-  'Health Futures Challenge — Second place ($1,000) for OralScan, University at Buffalo (Spring 2026)',
-  'Cybersecurity Excellence — Top 100 globally, Northeastern Cybersecurity C2C Finals; 10th in world finals (2025)',
-  'Collegiate Lockdown — Top two teams representing UB; 4th in finals (2025)',
-  "Dean's List — University at Buffalo (Fall 2023, Spring 2024, Fall 2024)",
-  'Presidential Scholarship — $15,000 per year',
+  'Runner-up Award, ACM MobiCom 2026 Student Research Competition, for the mRehab demo paper (2026)',
+  'NSF ACCESS allocation CIS262206, Principal Investigator: GPU time to study adversarial attacks on AI ensemble weather models (2026)',
+  'Health Futures Challenge, second place ($1,000) for OralScan, University at Buffalo (Spring 2026)',
+  'PEARL Award, $2,500 competitive undergraduate research grant, University at Buffalo Experiential Learning Network (November 2025)',
+  'Cybersecurity C2C CTF Finals, 10th place worldwide, Northeastern University (2025)',
+  'Collegiate Lockdown, 4th place in the finals, one of two teams representing UB (2025)',
+  "Dean's List, University at Buffalo (Fall 2023, Spring 2024, Fall 2024)",
+  'Presidential Scholarship, $15,000 per year, University at Buffalo',
 ];
+
+/** Peer review and other academic service, shown on About. */
+export const SERVICE = ['Subreviewer, IEEE BigData 2026 (papers assigned by Dr. Pang-Ning Tan)'];
 
 export const COMPETITIONS: CompetitionEntry[] = [
   {

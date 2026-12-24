@@ -20,6 +20,26 @@ export function newsMedia(file: string): string {
  */
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    id: 'nairr-annual-meeting-2027',
+    year: 2026,
+    month: 12,
+    headline: 'Attending the NAIRR 2027 Annual Meeting in Washington, D.C., March 23 to 25, 2027',
+    summary:
+      'The annual meeting of the National Artificial Intelligence Research Resource (NAIRR), an invitation-only gathering held on behalf of the National Science Foundation. Our lab uses NAIRR computing time for ML weather model experiments.',
+  },
+  {
+    id: 'vellum-beta-2026',
+    year: 2026,
+    month: 11,
+    headline: 'Released the first public beta of Vellum, a desktop workspace for reading research papers',
+    summary:
+      'Vellum keeps papers, notes and highlights on your own computer and answers questions about a paper through your existing Codex or Claude plan. The beta runs on Apple Silicon Macs.',
+    links: [
+      { label: 'Project site', href: 'https://dkritarth.com/Vellum/', kind: 'website' },
+      { label: 'Download beta', href: 'https://github.com/dkritarth/Vellum/releases/tag/v0.1.1-beta.1', kind: 'github' },
+    ],
+  },
+  {
     id: 'scopewatch-xerj-corpus-hub-2026',
     year: 2026,
     month: 10,
@@ -525,7 +545,6 @@ export const NEWS_ITEMS: NewsItem[] = [
     year: 2023,
     month: 10,
     headline: 'Co-founded and launched UB chapter of the National Student Data Corps',
-    links: [{ label: 'National Student Data Corps', href: 'https://nsdc.buffalo.edu/', kind: 'website' }],
   },
   {
     id: 'ub-start-2023',

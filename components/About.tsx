@@ -5,6 +5,7 @@ import {
   RESEARCH_PLACEMENTS,
   SKILLS,
   AWARDS,
+  SERVICE,
   CERTIFICATIONS,
   RESEARCH_INTERESTS,
 } from '../constants';
@@ -27,7 +28,7 @@ export const About: React.FC = () => {
       <div className="grid md:grid-cols-3 gap-12">
         <div className="md:col-span-2 space-y-6 text-ink-800 leading-relaxed">
           <blockquote className="text-lg font-serif italic text-ink-700 border-l-[3px] border-ink-900 pl-5 py-1 bg-ink-100/50">
-            {CONTACT_INFO.sopSnippet}
+            {CONTACT_INFO.researchQuestion}
           </blockquote>
           {CONTACT_INFO.professionalSummary.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
@@ -89,6 +90,17 @@ export const About: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="mt-8">
+            <h3 className="text-base font-semibold text-ink-900 mb-3 font-sans">Academic service</h3>
+            <ul className="grid gap-2">
+              {SERVICE.map((item) => (
+                <li key={item} className="p-3 bg-surface border border-ink-200 rounded-md text-[16px] text-ink-800">
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {PENG_CREDLY_SUBPROJECTS.length > 0 ? (

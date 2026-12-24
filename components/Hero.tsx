@@ -1,11 +1,21 @@
 import React from 'react';
 import { Github, Instagram, Linkedin, Mail, ArrowRight, ArrowUpRight, Twitter } from 'lucide-react';
-import { CONTACT_INFO, NAV_LINKS, RESEARCH_THREADS } from '../constants';
+import { CONTACT_INFO, NAV_LINKS, PROJECTS, PUBLICATIONS, RESEARCH_THREADS, formatNewsMonth, getNewsByYear } from '../constants';
 import { GoogleScholarIcon, OrcidIcon } from './BrandIcons';
 import { CvDownloadLink } from './CvDownloadLink';
 import { AppLink } from './AppLink';
 
 const PORTRAIT = '/data/my-photo.jpg';
+
+const SELECTED_PAPERS = PUBLICATIONS.filter((p) => p.selected);
+const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
+const LATEST_NEWS = getNewsByYear()
+  .flatMap((group) => group.items)
+  .slice(0, 4);
+
+const headingClass = 'text-[14px] font-medium uppercase tracking-wider text-ink-500';
+const linkClass =
+  'font-semibold text-accent underline underline-offset-4 decoration-accent/60 hover:no-underline focus:outline-none focus:ring-2 focus:ring-ink-400 focus:ring-offset-2 rounded';
 
 export const Hero: React.FC = () => {
   return (
@@ -91,6 +101,52 @@ export const Hero: React.FC = () => {
               See previous research →
             </AppLink>
           </p>
+
+          <section aria-labelledby="home-papers" className="max-w-2xl space-y-3">
+            <h2 id="home-papers" className={headingClass}>Selected papers</h2>
+            <ul className="space-y-4">
+              {SELECTED_PAPERS.map((paper) => (
+                <li key={paper.title} className="text-[16px] text-ink-700">
+                  <a href={paper.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {paper.title}
+                  </a>
+                  <p className="mt-1">{paper.award ? `${paper.venue}. ${paper.award}.` : paper.venue}</p>
+                </li>
+              ))}
+            </ul>
+            <AppLink href="/publications/" className={`inline-block text-[16px] ${linkClass}`}>
+              All publications →
+            </AppLink>
+          </section>
+
+          <section aria-labelledby="home-projects" className="max-w-2xl space-y-3">
+            <h2 id="home-projects" className={headingClass}>Featured projects</h2>
+            <ul className="space-y-2">
+              {FEATURED_PROJECTS.map((project) => (
+                <li key={project.title} className="text-[16px] font-medium text-ink-800">{project.title}</li>
+              ))}
+            </ul>
+            <AppLink href="/projects/" className={`inline-block text-[16px] ${linkClass}`}>
+              All projects →
+            </AppLink>
+          </section>
+
+          <section aria-labelledby="home-news" className="max-w-2xl space-y-3">
+            <h2 id="home-news" className={headingClass}>Latest news</h2>
+            <ul className="space-y-3">
+              {LATEST_NEWS.map((item) => (
+                <li key={item.id} className="text-[16px] text-ink-700 sm:flex sm:gap-4">
+                  <span className="block shrink-0 text-ink-500 sm:w-20">
+                    {formatNewsMonth(item.month)} {item.year}
+                  </span>
+                  <span>{item.headline}</span>
+                </li>
+              ))}
+            </ul>
+            <AppLink href="/news/" className={`inline-block text-[16px] ${linkClass}`}>
+              All news →
+            </AppLink>
+          </section>
 
           <nav aria-label="Site sections" className="pt-2">
             <p className="text-[14px] font-medium uppercase tracking-wider text-ink-500 mb-2">More</p>

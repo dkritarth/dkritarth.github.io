@@ -11,17 +11,22 @@ type Era = {
   matches: (project: Project) => boolean;
 };
 
-/** Eras are derived from `startDate`, so new projects land in the right group automatically. */
+/** Featured projects lead; the rest are grouped by `startDate`, so new projects land in the right group automatically. */
 const ERAS: Era[] = [
   {
+    key: 'featured',
+    heading: 'Featured',
+    matches: (project) => Boolean(project.featured),
+  },
+  {
     key: 'current',
-    heading: '2026 — Current work',
-    matches: (project) => Number(project.startDate.slice(0, 4)) >= 2026,
+    heading: 'More from 2026',
+    matches: (project) => !project.featured && Number(project.startDate.slice(0, 4)) >= 2026,
   },
   {
     key: 'earlier',
-    heading: '2024–2025 — Earlier coursework & projects',
-    matches: (project) => Number(project.startDate.slice(0, 4)) < 2026,
+    heading: 'Earlier coursework and projects, 2024 to 2025',
+    matches: (project) => !project.featured && Number(project.startDate.slice(0, 4)) < 2026,
   },
 ];
 
