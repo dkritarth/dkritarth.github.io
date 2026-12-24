@@ -16,5 +16,10 @@
     "not_found_handling": "none",
     "run_worker_first": true
   },
+  // Limits for /api/ask, counted per Cloudflare location: 5 a minute per visitor, 30 a minute in total.
+  "ratelimits": [
+    { "name": "ASK_LIMITER", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "ASK_TOTAL_LIMITER", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } }
+  ],
   "observability": { "enabled": true }
 }

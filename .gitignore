@@ -28,3 +28,10 @@ dist-ssr
 
 # Wrangler local state
 .wrangler
+
+# Local Worker secrets
+.dev.vars
+.env
+
+# Built from site content by scripts/build-ask-context.mjs
+worker/askContext.generated.js

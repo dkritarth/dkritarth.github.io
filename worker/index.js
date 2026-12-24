@@ -3,12 +3,15 @@
  *
  *   portfolio routes           -> the React SPA from dist/ (index.html for any sub-path)
  *   files that exist in dist/  -> served from dist/ (/assets/..., /data/..., sitemap.xml)
+ *   /api/ask                   -> the home page Ask box (see ask.js)
  *   anything else              -> passed through to GitHub Pages, which still hosts the
  *                                 project sites at dkritarth.com/<repo>/ (scopewatch,
  *                                 Vellum, FreeFlow, ...). New project repos work with
  *                                 no change here, as long as their name isn't a
  *                                 portfolio route.
  */
+
+import { handleAsk } from './ask.js';
 
 // First path segments owned by the portfolio SPA (see useSiteRoute.ts; notes/education are legacy aliases).
 const SITE_ROUTES = new Set(['', 'about', 'research', 'publications', 'projects', 'news', 'blog', 'notes', 'education']);
@@ -25,6 +28,8 @@ function serveSpaShell(request, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/api/ask') return handleAsk(request, env);
+
     const first = pathname.split('/').filter(Boolean)[0] ?? '';
     if (SITE_ROUTES.has(first)) {
       // Portfolio page: a real file if one exists, otherwise the SPA shell (200).

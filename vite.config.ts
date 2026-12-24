@@ -1,6 +1,6 @@
 import path from 'path';
 import { execSync } from 'child_process';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 function getLastUpdated(): string {
@@ -11,18 +11,17 @@ function getLastUpdated(): string {
   }
 }
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, '.', '');
+export default defineConfig(() => {
     return {
       base: '/',
       server: {
         port: 3000,
         host: '0.0.0.0',
+        // The Ask box needs the Worker: run `npm run dev:worker` next to `npm run dev`.
+        proxy: { '/api': 'http://127.0.0.1:8787' },
       },
       plugins: [react()],
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
         __LAST_UPDATED__: JSON.stringify(getLastUpdated()),
       },
       resolve: {
