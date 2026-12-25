@@ -4,7 +4,6 @@ import { CONTACT_INFO, NAV_LINKS, PROJECTS, PUBLICATIONS, RESEARCH_THREADS, form
 import { GoogleScholarIcon, OrcidIcon } from './BrandIcons';
 import { CvDownloadLink } from './CvDownloadLink';
 import { AppLink } from './AppLink';
-import { AskBox } from './AskBox';
 
 const PORTRAIT = '/data/my-photo.jpg';
 
@@ -46,8 +45,6 @@ export const Hero: React.FC = () => {
         </div>
 
         <div className="max-w-3xl space-y-8">
-          <AskBox />
-
           {/* Current PhD threads: titles and status only */}
           <div className="max-w-2xl space-y-3">
             <p className="text-[14px] font-medium uppercase tracking-wider text-ink-500">Current research</p>

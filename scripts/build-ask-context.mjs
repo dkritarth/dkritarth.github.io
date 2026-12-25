@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Writes worker/askContext.generated.js from the site content, so the Ask box always matches the site. */
+/** Writes worker/askContext.generated.js from the site content, so the Ask widget always matches the site. */
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

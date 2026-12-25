@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev        # dev server at http://localhost:3000
-npm run dev:worker # Worker at :8787, needed for the Ask box; run it next to `npm run dev`
+npm run dev:worker # Worker at :8787, needed for the Ask widget; run it next to `npm run dev`
 npm run build      # vite build + postbuild SEO script (sitemap, 404.html)
 npm run preview    # serve the built dist/ locally
 npm run deploy     # manual deploy: build, then `wrangler deploy` to Cloudflare (CI normally does this)
@@ -54,9 +54,9 @@ If you add a new route (new `SitePage` value), update `ROUTES` in `postbuild-seo
 
 Worker changes: edit `worker/index.js`. They ship automatically on push to `main`.
 
-### Ask box
+### Ask widget
 
-The home page box (`components/AskBox.tsx`) posts to `/api/ask` (`worker/ask.js`), which calls Gemini with a fact sheet built from the site content. `scripts/build-ask-context.mjs` regenerates `worker/askContext.generated.js` on every build, so content edits reach it automatically. `scripts/ask-context-entry.ts` controls what goes in, including the glossary: only public content, no phone number, no unpublished papers. The key is `GEMINI_API_KEY`: `.dev.vars` locally, a Worker secret in production. Never put it in `vite.config.ts` or any browser code.
+The floating chat button on every page (`components/AskWidget.tsx`) posts to `/api/ask` (`worker/ask.js`), which calls Gemini with a fact sheet built from the site content. `scripts/build-ask-context.mjs` regenerates `worker/askContext.generated.js` on every build, so content edits reach it automatically. `scripts/ask-context-entry.ts` controls what goes in, including the glossary: only public content, no phone number, no unpublished papers. The key is `GEMINI_API_KEY`: `.dev.vars` locally, a Worker secret in production. Never put it in `vite.config.ts` or any browser code.
 
 ### Theming
 

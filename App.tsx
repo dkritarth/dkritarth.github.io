@@ -10,6 +10,7 @@ import { NewsPage } from './pages/NewsPage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { applyPageSeo } from './seoMeta';
+import { AskWidget } from './components/AskWidget';
 
 const App: React.FC = () => {
   const page = useSiteRoute();
@@ -52,6 +53,7 @@ const App: React.FC = () => {
     <>
       <h1 className="sr-only">{PAGE_HEADINGS[page]}</h1>
       {content}
+      <AskWidget />
     </>
   );
 };

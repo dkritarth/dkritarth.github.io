@@ -3,7 +3,7 @@
  *
  *   portfolio routes           -> the React SPA from dist/ (index.html for any sub-path)
  *   files that exist in dist/  -> served from dist/ (/assets/..., /data/..., sitemap.xml)
- *   /api/ask                   -> the home page Ask box (see ask.js)
+ *   /api/ask                   -> the floating Ask widget (see ask.js)
  *   anything else              -> passed through to GitHub Pages, which still hosts the
  *                                 project sites at dkritarth.com/<repo>/ (scopewatch,
  *                                 Vellum, FreeFlow, ...). New project repos work with

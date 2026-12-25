@@ -17,7 +17,7 @@ export default defineConfig(() => {
       server: {
         port: 3000,
         host: '0.0.0.0',
-        // The Ask box needs the Worker: run `npm run dev:worker` next to `npm run dev`.
+        // The Ask widget needs the Worker: run `npm run dev:worker` next to `npm run dev`.
         proxy: { '/api': 'http://127.0.0.1:8787' },
       },
       plugins: [react()],
