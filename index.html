@@ -81,6 +81,52 @@
       rel="stylesheet"
     />
     <style>
+      /* Home page forecast lines draw from left to right once */
+      @media (prefers-reduced-motion: no-preference) {
+        .forecast-lines { animation: forecast-draw 1.6s ease-out both; }
+        @keyframes forecast-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+      }
+      /* The wave behind a page heading is faint behind the words and clearer on the right */
+      .heading-wave {
+        --rows: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+        --cols: linear-gradient(to right, rgb(0 0 0 / 0.3) 45%, #000 80%);
+        -webkit-mask: var(--rows), var(--cols);
+        -webkit-mask-composite: source-in;
+        mask: var(--rows), var(--cols);
+        mask-composite: intersect;
+      }
+      /* The wind field fades upward, and page backgrounds fade out before they reach it */
+      .wind-field {
+        -webkit-mask: linear-gradient(transparent, #000 70%);
+        mask: linear-gradient(transparent, #000 70%);
+      }
+      .backdrop-area {
+        --stop: linear-gradient(#000 calc(100% - 300px), transparent calc(100% - 60px));
+        -webkit-mask: var(--stop);
+        mask: var(--stop);
+      }
+      /* The wave between two sections fades at the top and bottom */
+      .section-gap-wave {
+        --fade: linear-gradient(transparent, rgb(0 0 0 / 0.25) 22%, #000 42%, #000 58%, rgb(0 0 0 / 0.25) 78%, transparent);
+        -webkit-mask: var(--fade);
+        mask: var(--fade);
+      }
+      /* Blog drawings fade behind the words so the text stays easy to read */
+      .post-art-card { -webkit-mask: linear-gradient(to right, transparent, #000 75%); mask: linear-gradient(to right, transparent, #000 75%); }
+      .post-art-page {
+        --dim: rgb(0 0 0 / 0.16);
+        --edges: linear-gradient(to right, rgb(0 0 0 / 0.75), var(--dim) calc(50% - 370px), var(--dim) calc(50% + 370px), rgb(0 0 0 / 0.75));
+        -webkit-mask: var(--edges);
+        mask: var(--edges);
+      }
+      @media (max-width: 900px) { .post-art-page { -webkit-mask: none; mask: none; opacity: 0.16; } }
+      /* Home page contours fade out at every edge */
+      .contour-lines {
+        -webkit-mask: linear-gradient(to right, transparent, #000 35%), linear-gradient(transparent, #000 12%, #000 85%, transparent);
+        -webkit-mask-composite: source-in;
+        mask: linear-gradient(to right, transparent, #000 35%), linear-gradient(transparent, #000 12%, #000 85%, transparent);
+        mask-composite: intersect;
+      }
       /* Palette as RGB triplets so Tailwind opacity modifiers keep working. Dark values follow a neutral charcoal with muted gray body text and brighter headings. */
       :root {
         color-scheme: light;

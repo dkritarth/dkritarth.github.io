@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Section } from './Section';
+import { HeadingWave } from './WaveSurface';
 import { RESEARCH_PLACEMENTS, computeDuration, getPlacementRange } from '../constants';
 import type { ResearchPlacement } from '../types';
 import { ContentImageGrid } from './ContentImageGrid';
@@ -239,6 +240,7 @@ export const Research: React.FC = () => {
       title="Research"
       subtitle="Current PhD research at Michigan State University, followed by earlier work at the University at Buffalo."
       className="bg-ink-50"
+      backdrop={<HeadingWave kind="crossing" />}
     >
       <PlacementTimeline placements={currentPlacements} />
 

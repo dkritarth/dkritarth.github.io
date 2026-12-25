@@ -62,6 +62,10 @@ The floating chat button on every page (`components/AskWidget.tsx`) posts to `/a
 
 Light/dark mode is class-based (`html.dark`). The `ink-*`, `surface` and `deep` colors in the Tailwind config (`index.html`) are CSS variables, so existing `text-ink-*` / `bg-ink-*` classes flip automatically; use `bg-surface` instead of `bg-white`, and `text-ink-50` (not `text-white`) on `bg-ink-900` buttons. Always-dark elements (footer, image overlays, code blocks) use `bg-deep` or `bg-black/*`. The header toggle switches light/dark only. `theme.ts` follows the OS setting until the visitor clicks, then saves the choice in `localStorage` under `theme`; an inline script in `index.html` applies it before first paint.
 
+### Background drawings
+
+Thin line drawings, decoration only: `ForecastLines` and `ContourLines` (Home), `WaveSurface` (page headings, the gap on About, the Blog background), `RibbonBackdrop` (News background), `RingBackdrop` (Projects background), `TangleLine` (Blog heading), `WindField` (above the footer on every page), `PostArt` (behind blog cards and posts, chosen by the post's `art` field). `useAnimatedPaths` runs the SVG ones; everything pauses off screen and stays still with reduced motion. Keep them out from behind bare body text: `Section` takes `decoration` for the heading and `backdrop` for the area behind solid cards.
+
 ### Typography
 
 One family, Space Grotesk, is used for headings (`font-serif` class, kept for historical reasons) and body (`font-sans`). Both come from CSS variables in `index.html` (`--font-display`, `--font-body`); swap a pairing by changing them and the Google Fonts `<link>` together. Inline links use the amber `text-accent` color (variable `--accent`, darker in light mode for contrast); cards are thin-bordered `rounded-lg`/`rounded-xl` boxes.

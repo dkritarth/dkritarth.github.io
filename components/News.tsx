@@ -1,5 +1,6 @@
 import React from 'react';
 import { Section } from './Section';
+import { RibbonBackdrop } from './RibbonBackdrop';
 import { getNewsByYear } from '../constants';
 import { NewsItemCard } from './NewsItemCard';
 
@@ -12,6 +13,9 @@ export const News: React.FC = () => {
       title="News"
       subtitle="Milestones with photos, project links, papers, and LinkedIn posts—newest first."
       className="bg-ink-50"
+      backdrop={
+        <RibbonBackdrop className="sticky top-0 ml-auto block h-screen w-[300px] opacity-40 xl:ml-[calc(50%+230px)] xl:w-[420px] xl:opacity-100" />
+      }
     >
 
       <div className="max-w-4xl space-y-10">

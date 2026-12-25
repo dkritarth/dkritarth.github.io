@@ -36,6 +36,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['llm-tooling', 'infrastructure', 'mcp', 'cloudflare'],
     excerpt:
       'Why I built a remote MCP server for hand-curated context instead of relying on ad-hoc copy-pasted prompts, and how a two-token security model keeps a publicly reachable memory store safe.',
+    art: 'rings',
     readingMinutes: 5,
     content: `
       <p>
@@ -105,6 +106,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['llm-comparison', 'debugging', 'flutter', 'claude'],
     excerpt:
       'A Play Store rejection led me to run the same debugging prompt through GPT-5.6 Luna and Claude Sonnet 5 on a Flutter/Kotlin codebase. Only one of them found the real bug.',
+    art: 'split',
     readingMinutes: 3,
     hero: {
       src: blogImagePath(
@@ -174,6 +176,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['ai', 'learning', 'coding', 'phd', 't3code', 'personal-assistants'],
     excerpt:
       'Speed got me hooked on AI. Then I noticed I was handing over my thinking too. This is how I changed the way I use it, from arguing with agents to letting an assistant run half my day.',
+    art: 'shift',
     readingMinutes: 15,
     content: `
       <p>
@@ -528,6 +531,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['ai', 'tokenomics', 'data', 'privacy'],
     excerpt:
       'A $20 AI subscription buys hundreds of dollars of inference at API prices, and your chats are worth far less to AI labs than you think. A rough guide to the economics, and why you should learn these tools while they are cheap.',
+    art: 'rise',
     readingMinutes: 14,
     content: `
       <p>

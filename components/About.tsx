@@ -1,5 +1,6 @@
 import React from 'react';
 import { Section } from './Section';
+import { HeadingWave } from './WaveSurface';
 import {
   CONTACT_INFO,
   RESEARCH_PLACEMENTS,
@@ -24,6 +25,7 @@ export const About: React.FC = () => {
       id="about"
       title="About"
       subtitle="Background, research interests, education and experience, honors, and technical skills."
+      backdrop={<HeadingWave kind="swell" />}
     >
       <div className="grid md:grid-cols-3 gap-12">
         <div className="md:col-span-2 space-y-6 text-ink-800 leading-relaxed">

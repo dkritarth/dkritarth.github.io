@@ -13,7 +13,6 @@ export const Timeline: React.FC = () => {
       id="education"
       title="Education & experience"
       subtitle="Degrees, research positions, teaching and tutoring, and related roles."
-      className="bg-ink-50"
     >
       <div className="grid lg:grid-cols-2 gap-14">
         <div>

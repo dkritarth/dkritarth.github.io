@@ -176,6 +176,9 @@ export interface NewsItem {
  * A blog post. Content is a semantic HTML string (produced by the `blog-write` skill) rendered by
  * the `BlogProse` component. Optional `hero` and per-slug assets live under `public/data/blog/<slug>/`.
  */
+/** Line drawing shown with a blog post. See `components/PostArt.tsx`. */
+export type PostArtKind = 'rise' | 'shift' | 'split' | 'rings';
+
 export interface BlogPost {
   /** URL segment + stable id; matches folder under `public/data/blog/<slug>/`. */
   slug: string;
@@ -189,6 +192,8 @@ export interface BlogPost {
   excerpt: string;
   /** Estimated reading time in minutes (~200 wpm). */
   readingMinutes?: number;
+  /** Line drawing for the card and post header; picked from the slug when missing. */
+  art?: PostArtKind;
   /** Optional lead image shown above the body. */
   hero?: ContentImage;
   /** Semantic HTML body — only the tag set styled by `BlogProse`. No inline styles, no `h1`. */

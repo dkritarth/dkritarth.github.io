@@ -1,6 +1,7 @@
 import React from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { WindField } from './WindField';
 
 type PageLayoutProps = {
   children: React.ReactNode;
@@ -19,6 +20,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children, variant = 'doc
       </a>
       <Header />
       <main id="main-content" className={variant === 'landing' ? 'flex-1' : 'flex-1 pt-[104px] pb-16 [&>section:first-child]:pt-0'}>{children}</main>
+      <WindField />
       <Footer />
     </div>
   );

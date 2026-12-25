@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Section } from './Section';
+import { RingBackdrop } from './RingBackdrop';
 import { PROJECTS, COMPETITIONS } from '../constants';
 import type { Project } from '../types';
 import { ImageLightbox } from './ImageLightbox';
@@ -54,7 +55,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const hasImages = images.length > 0;
 
   return (
-    <article className="overflow-hidden rounded-xl border border-ink-200 bg-surface shadow-sm transition-shadow duration-200 hover:shadow-md">
+    <article className="overflow-hidden rounded-xl border border-ink-200 bg-surface/95 dark:bg-deep/95 shadow-sm transition-shadow duration-200 hover:shadow-md">
       <div className="grid gap-6 p-5 md:grid-cols-5 md:gap-8 md:p-6">
         {/* Media column (~40%) */}
         <div className="md:col-span-2">
@@ -185,6 +186,7 @@ export const Projects: React.FC = () => {
       title="Selected projects"
       subtitle="Open-source and independent work, plus coursework in computer vision and deep learning (distinct from primary lab research)."
       className="bg-ink-50"
+      backdrop={<RingBackdrop className="sticky top-0 block h-screen w-full opacity-40 xl:opacity-80" />}
     >
       <div className="mb-14 space-y-10">
         {groups.map((group) => (

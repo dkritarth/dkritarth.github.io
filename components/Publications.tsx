@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Section } from './Section';
+import { HeadingWave } from './WaveSurface';
 import { PUBLICATIONS, PRESENTATIONS } from '../constants';
 import type { Publication } from '../types';
 import { ArrowUpRight, Check, ChevronDown, Copy, FileText, Mic2 } from 'lucide-react';
@@ -214,6 +215,7 @@ export const Publications: React.FC = () => {
       title="Publications"
       subtitle="Papers, preprints, and demo tracks. My name is highlighted in each author list."
       className="bg-ink-50"
+      backdrop={<HeadingWave kind="ripples" />}
     >
       {/* Filter chips */}
       <div className="flex flex-wrap gap-2 mb-10">
